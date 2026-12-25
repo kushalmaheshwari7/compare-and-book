@@ -3,6 +3,33 @@
  "codes": [
   {
    "city": "dubai",
+   "app": "careem",
+   "code": "HALA50",
+   "kind": "pct",
+   "val": 50,
+   "cap": 20,
+   "types": [
+    "car"
+   ],
+   "txt": "50% off your first 3 Hala taxi rides, up to AED 20 each. New Hala users only. Listed by Hala itself.",
+   "isNew": true,
+   "end": "2026-12-31",
+   "src": "https://www.halaride.com/hala50/",
+   "found": "2026-12-25"
+  },
+  {
+   "city": "dubai",
+   "app": "careem",
+   "code": "30RAIL",
+   "types": [
+    "car"
+   ],
+   "txt": "30% off your next 2 Hala taxi rides to or from the Etihad Rail Dubai Station, up to AED 10. Listed by Hala itself, with no end date found.",
+   "src": "https://www.halaride.com/how-to-hala/",
+   "found": "2026-12-25"
+  },
+  {
+   "city": "dubai",
    "app": "zed",
    "code": "ZED50",
    "kind": "pct",

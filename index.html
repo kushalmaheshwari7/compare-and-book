@@ -58,19 +58,18 @@ pre{white-space:pre-wrap;border:1.5px dashed var(--line);border-radius:8px;paddi
 <header><div class="w">
  <div class="row sp"><h1>Compare and book</h1><label for="city" hidden>City</label><select id="city" aria-label="City" style="width:auto;font-weight:600"></select></div>
  <div class="row" id="modes" role="group" aria-label="What to compare" style="margin-top:14px"></div>
- <div class="trip" id="meal"><div><label for="rest">Restaurant</label><input id="rest" autocomplete="off" placeholder="Name and area"></div>
+ <div class="trip" id="meal"><div><label for="rest">Restaurant</label><input id="rest" autocomplete="off" placeholder="Start typing a name"><div class="sug" id="restS"></div><div class="note" id="restN"></div></div>
   <div id="itemsBox"><label for="items">Order</label><input id="items" autocomplete="off" placeholder="2 chicken biryani, 1 raita"></div>
   <div id="billBox"><label for="bill">Expected bill, <span id="billCur"></span></label><input id="bill" inputmode="decimal" autocomplete="off"></div></div>
  <div class="trip" id="ride">
-  <div><label for="to">Where to?</label><input id="to" list="places" autocomplete="off" enterkeyhint="search" placeholder="Destination"><div class="sug" id="toS"></div><div class="note" id="toN"></div></div>
-  <div><label for="from">From</label><input id="from" list="places" autocomplete="off" style="min-height:56px" placeholder="My location"><div class="sug" id="fromS"></div><div class="note" id="fromN"></div></div>
+  <div><label for="to">Where to?</label><input id="to" autocomplete="off" enterkeyhint="search" placeholder="Destination"><div class="sug" id="toS"></div><div class="note" id="toN"></div></div>
+  <div><label for="from">From</label><input id="from" autocomplete="off" style="min-height:56px" placeholder="My location"><div class="sug" id="fromS"></div><div class="note" id="fromN"></div></div>
  </div>
- <datalist id="places"></datalist>
  <div class="row" id="rideB" style="margin-top:10px"><button id="swap">Swap</button><button id="gps">Use my location</button><button id="save">Save destination</button><button id="clear">Clear</button></div>
 </div></header><div class="check"></div>
 <main class="w">
 <section><h2 id="bTitle">Fares</h2>
- <p class="note" id="guide"></p>
+ <p class="note" id="guide"></p><p class="note" id="tip"></p>
  <div class="row" id="kinds" role="group" aria-label="Ride type" style="margin:10px 0"></div>
  <p id="cmp" hidden>For live fares from your own accounts, coupons included, use <a target="_blank" rel="noopener" href="https://apps.apple.com/in/app/comparify-cabs-groceries/id6757003836">Comparify on the App Store</a>. It covers Uber, Ola, Rapido, Namma Yatri and Bharat Taxi.</p><div id="rides"></div><div id="board"></div>
  <p class="note" id="meter"></p>
@@ -98,7 +97,7 @@ pre{white-space:pre-wrap;border:1.5px dashed var(--line);border-radius:8px;paddi
   <form class="form" id="codeForm"><div><label for="kApp">App</label><select id="kApp"></select></div><div><label for="kCode">Code</label><input id="kCode" data-d required maxlength="24"></div><div><label for="kKind">Discount</label><select id="kKind"><option value="pct">Percent off</option><option value="flat">Amount off</option></select></div><div><label for="kVal">Value</label><input id="kVal" data-d type="number" min="0" step="any" inputmode="decimal" required></div><div><label for="kCap">Most it takes off</label><input id="kCap" data-d type="number" min="0" step="any" inputmode="decimal" placeholder="No limit"></div><div><label for="kEnd">Ends</label><input id="kEnd" data-d type="date"></div><button>Add code</button></form>
  </details>
 </section>
-<footer><p class="note">These apps do not offer other apps a feed of live prices, so prices come from the apps themselves. You always confirm and pay inside the app you choose. <span id="sync"></span></p><p class="note" id="priv" hidden>What you save stays on this phone. Place searches, with your approximate area, go to <a href="https://photon.komoot.io/" target="_blank" rel="noopener">Photon</a>, which uses © OpenStreetMap data. The page keeps no record of your trips anywhere else.</p></footer>
+<footer><p class="note">These apps do not offer other apps a feed of live prices, so prices come from the apps themselves. You always confirm and pay inside the app you choose. <span id="sync"></span></p><p class="note" id="priv" hidden>What you save stays on this phone. Place searches, with your approximate area, go to <a href="https://photon.komoot.io/" target="_blank" rel="noopener">Photon</a> or <a href="https://nominatim.openstreetmap.org/" target="_blank" rel="noopener">Nominatim</a>. The start and end of a trip go to <a href="https://project-osrm.org/" target="_blank" rel="noopener">OSRM</a> for the road distance. The place and restaurant lists come with the page. All use © OpenStreetMap data. The page keeps no record of your trips anywhere else.</p></footer>
 </main><div id="msg" role="status" hidden></div>
 <script>
 {
@@ -126,7 +125,7 @@ const APPS=[
  {id:'entertainer',n:'The Entertainer',m:['table'],w:'https://www.theentertainerme.com/'},
  {id:'opentable',n:'OpenTable',m:['table'],w:'https://www.opentable.com/'}];
 const CITIES=[
- {id:'dubai',food:['talabat','noon','deliveroo'],table:['eazydiner','careem'],near2:['keeta','careem','entertainer','zomato'],n:'Dubai',cur:'AED',c:[25.2,55.27],on:['careem','zed'],near:['uber','bolt','yango'],pl:[['Dubai Mall',25.1972,55.2796],['Mall of the Emirates',25.1181,55.2006],['Burj Al Arab',25.1412,55.1853],['DIFC Gate',25.2138,55.2823],['Dubai Marina Mall',25.0763,55.1404],['Ibn Battuta Mall',25.0443,55.1188]]},
+ {id:'dubai',food:['talabat','noon','deliveroo'],table:['eazydiner','careem'],near2:['keeta','careem','entertainer','zomato'],n:'Dubai',cur:'AED',c:[25.2,55.27],on:['careem','zed'],near:['uber','bolt','yango'],pl:[['Dubai Mall',25.1972,55.2796],['Mall of the Emirates',25.1181,55.2006],['Burj Al Arab',25.1412,55.1853],['DIFC Gate',25.2138,55.2823],['Dubai Marina Mall',25.0763,55.1404],['Ibn Battuta Mall',25.0443,55.1188],['Burj Khalifa',25.1970,55.2741],['Dubai International Airport Terminal 1',25.2505,55.3515],['Dubai International Airport Terminal 2',25.2660,55.3572],['Dubai International Airport Terminal 3',25.2452,55.3602],['Al Maktoum International Airport (DWC)',24.9091,55.1718],['Jumeirah Beach Residence (JBR)',25.0778,55.1352],['Global Village',25.0688,55.3068],['Deira City Centre',25.2522,55.3323],['Dubai Festival City Mall',25.2219,55.3526],['Dubai Frame',25.2355,55.3004],['Dubai World Trade Centre',25.2238,55.2877],['Expo City Dubai',24.9635,55.1461],['City Walk',25.2082,55.2619],['La Mer',25.2271,55.2563],['Gold Souk, Deira',25.2700,55.2981],['Dubai Miracle Garden',25.0597,55.2446],['Dubai Hills Mall',25.1017,55.2399],['Dubai Silicon Oasis',25.1217,55.3855],['Kite Beach',25.1630,55.2067],['Jumeirah Lakes Towers (JLT)',25.0709,55.1387]]},
  {id:'mumbai',food:['zomato','swiggy'],table:['eazydiner','swiggy','district'],inr:1,n:'Mumbai',cur:'INR',c:[19.07,72.87],ab:1,on:['uber','rapido','ola'],near:[],pl:[['Mumbai Airport Terminal 2',19.0974,72.8745],['CSMT Station',18.9398,72.8355],['Gateway of India',18.922,72.8347],['Bandra Station',19.0544,72.8402],['Phoenix Palladium, Lower Parel',18.9946,72.8245],['Juhu Beach',19.0988,72.8264],['Hiranandani, Powai',19.1176,72.906]]},
  {id:'delhi',food:['zomato','swiggy'],table:['eazydiner','swiggy','district'],inr:1,n:'Delhi',cur:'INR',c:[28.61,77.21],ab:1,on:['uber','rapido','ola'],near:['namma'],pl:[]},
  {id:'bengaluru',food:['zomato','swiggy'],table:['eazydiner','swiggy','district'],inr:1,n:'Bengaluru',cur:'INR',c:[12.97,77.59],ab:1,on:['uber','rapido','ola'],near:['namma'],pl:[]},
@@ -135,6 +134,7 @@ const CITIES=[
  {id:'london',food:['deliveroo','ubereats'],table:['opentable'],n:'London',cur:'GBP',c:[51.51,-.13],on:['uber','bolt'],near:[],pl:[]}];
 let codesDate='',SEED=[
  {city:'dubai',app:'zed',code:'ZED50',kind:'pct',val:50,cap:20,txt:'50% off your first taxi ride. Coupon sites list an AED 20 limit and in-app payment only.',isNew:true,src:'https://gozed.ae/'},
+ {city:'dubai',app:'careem',code:'HALA50',kind:'pct',val:50,cap:20,types:['car'],txt:'50% off your first 3 Hala taxi rides, up to AED 20 each. New Hala users only. Listed by Hala itself.',isNew:true,end:'2026-12-31',src:'https://www.halaride.com/hala50/'},
  {city:'dubai',app:'careem',code:'KSA15',txt:'Ride discount for new customers. The amount is not stated.',isNew:true,src:'https://ae.arabiccoupon.com/en/offers/careem'},
  {city:'dubai',app:'careem',code:'MAUAE2',txt:'Two free airport rides a year. Who qualifies is not stated.',src:'https://grabonuae.ae/careem-coupons/'},
  {city:'dubai',app:'uber',code:'',kind:'flat',val:25,txt:'AED 25 off your first ride. The code is on the source page, last checked there on 18 November.',isNew:true,src:'https://saecoupons.net/s/uber-com-sae/'},
@@ -158,11 +158,17 @@ const KIND={car:'Car',premium:'Premium',xl:'Large car',auto:'Auto',bike:'Bike'},
 // Estimates: b start, k per km, m minimum, lo/hi demand range. Options with no trustworthy published rate have no k.
 const CAR={k:22.72,b:0,m:34,lo:.75,hi:1.5},AUTO=x=>27+18.22*Math.max(0,x-1.5),BIKE=x=>15+10.27*Math.max(0,x-1.5);
 const inr=(app,l)=>l.map(([n,t,q])=>({app,n,t,est:x=>t==='auto'?AUTO(x):t==='bike'?BIKE(x):Math.max(CAR.m,CAR.k*x)*q,lo:/auto|bike/.test(t)?1:.75,hi:1.5}));
-const meterDxb=x=>{const d=new Date(),h=d.getHours(),w=d.getDay(),peak=w>0&&w<5&&(h>=8&&h<10||h>=16&&h<20);return Math.max(13,(peak?13:h>=22||h<6?10:9)+2.45*x)};
-const taxi=(app,n)=>({app,n,t:'car',est:meterDxb,lo:1,hi:1.15}),none=(app,n,t)=>({app,n,t});
+// Dubai Taxi's published app tariff. Night and weekend rules follow the city's clock, not the phone's.
+const AIR=[[25.2505,55.3515],[25.2660,55.3572],[25.2452,55.3602],[24.9091,55.1718]];
+const clock=(add=0)=>new Date(new Date(Date.now()+add*36e5).toLocaleString('en-US',{timeZone:'Asia/Dubai'}));
+const flag=d=>{const h=d.getHours(),w=d.getDay();if(h<6)return 10;if(w>0&&w<6&&h>=8&&h<10)return 13;if(h>=16&&(w===0||w>4||h<20))return 13;return h>=22?10:9};
+const rush=d=>{const h=d.getHours();return h>=8&&h<10||h>=15&&h<20};
+const fromAir=()=>{const f=start();return has(f)&&AIR.some(a=>dist(f,{lat:a[0],lng:a[1]})<1.3)};
+const meterDxb=x=>fromAir()?20+2.62*x:Math.max(13,flag(clock())+2.45*x);
+const taxi=(app,n)=>({app,n,t:'car',est:meterDxb,lo:1,get hi(){return app==='careem'&&rush(clock())?1.3:1.15}}),none=(app,n,t)=>({app,n,t});
 const OPTS={mumbai:[...inr('uber',[['Uber Go','car',1],['Uber Premier','premium',1.1],['UberXL','xl',1.21],['Uber Auto','auto'],['Uber Moto','bike']]),...inr('ola',[['Ola Mini','car',1],['Ola Prime Sedan','premium',1.1],['Ola Prime SUV','xl',1.21],['Ola Auto','auto'],['Ola Bike','bike']]),...inr('rapido',[['Rapido Cab','car',1],['Rapido Auto','auto'],['Rapido Bike','bike']])],
  dubai:[taxi('careem','Careem Hala taxi'),none('careem','Careem private car','premium'),taxi('zed','Zed taxi'),none('zed','Zed limo','premium'),taxi('bolt','Bolt taxi'),taxi('yango','Yango taxi'),none('uber','UberX','car'),none('uber','Uber Black','premium')]};
-const RATES={mumbai:'Estimates use official Mumbai rates: ₹22.72 a km for app cars, which apps may cut by 25% or raise by half with demand, and metered rates for autos and bikes. Bigger cars are scaled up from a published guide. Tolls and waiting are extra, and autos do not run in south Mumbai.',dubai:'Every taxi app in Dubai charges the same regulated meter: about AED 9 to 13 to start and 2.45 a km, minimum 13. Codes make the difference. Salik tolls are extra, and airport pickups start at AED 20 to 25. Private cars have no reliable published rate.'};
+const RATES={mumbai:'Estimates use official Mumbai rates: ₹22.72 a km for app cars, which apps may cut by 25% or raise by half with demand, and metered rates for autos and bikes. Bigger cars are scaled up from a published guide. Tolls and waiting are extra, and autos do not run in south Mumbai.',dubai:'Taxi estimates use Dubai Taxi’s published app rates: AED 9, 10 or 13 to start depending on the time, plus 2.45 a km, minimum 13. From the airports it is AED 20 plus 2.62 a km. Careem’s Hala taxis can cost up to 1.3 times this from 8 to 10 am and 3 to 8 pm. Time stuck in traffic adds AED 0.50 a minute, and trips through Sharjah add AED 20. Fares near big events and on New Year’s Eve can be higher. Private cars have no reliable published rate.'};
 const nice=d=>{const[y,m,x]=d.split('-');return new Date(y,m-1,x).toLocaleDateString(undefined,{day:'numeric',month:'long'})};
 const key=c=>[c.city+(c.m&&c.m!=='ride'?':'+c.m:''),c.app,(c.code||c.src||c.txt).toUpperCase()].join('|');
 // setup, places and codes sync between devices; the trip and fares stay on this one
@@ -209,21 +215,36 @@ const soon=()=>{clearTimeout(rt);rt=setTimeout(()=>down?soon():draw(),150)};
 const mins=t=>Math.floor((Date.now()-t)/6e4);
 
 let here=null,geo='',seek={};const hosted=!window.claude;
+function restNote(){const m=meal(),n=$('restN');if(ride()||!m.rest)return n.innerHTML='';
+ n.innerHTML=`${m.at?'':LIST[city().id]?'Not picked from the list, so check the name. ':''}<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${E(m.rest+(m.rest.toLowerCase().includes(city().n.toLowerCase())?'':', '+city().n))}">See it on Google Maps</a>${m.at?' <button data-cab="1">Get a cab there</button>':''}`}
 function placeNote(w){const p=trip()[w],n=$(w+'N');if(!p){n.textContent=w==='to'?'':here?'Using your current location.':geo==='ask'?'Getting your location.':hosted?'Location is off. Allow it in Settings, or type a start.':'Claude blocks location here. Type your start once and it is remembered.';return}
  if(!has(p)){n.textContent=seek[w]?'Finding this place.':'Could not find this place. Try a fuller name, or paste its Google Maps link.';return}
  const far=city().c&&dist(p,{lat:city().c[0],lng:city().c[1]})>150;
  n.innerHTML=(far?`<b>This is over 150 km from ${esc(city().n)}.</b> `:'')+(p.guess?'Approximate. ':'')+`<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}">Check the pin</a>`}
 function locate(){if(!navigator.geolocation){geo='no';return draw()}geo='ask';navigator.geolocation.getCurrentPosition(p=>{geo='ok';here={n:'My location',lat:p.coords.latitude,lng:p.coords.longitude};
   const c=cities().filter(c=>c.c).map(c=>({c,d:dist(here,{lat:c.c[0],lng:c.c[1]})})).sort((a,b)=>a.d-b.d)[0];if(c&&c.d<80&&c.c.id!==city().id){S.setup.city=c.c.id;touch('setup');say('You are in '+c.c.n+', so the page switched to it.')}soon()},()=>{geo='no';soon()},{enableHighAccuracy:true,timeout:10000,maximumAge:60000})}
-async function photon(q){const c=here||(city().c?{lat:city().c[0],lng:city().c[1]}:null),r=await fetch('https://photon.komoot.io/api/?limit=6&q='+E(q)+(c?`&lat=${c.lat}&lon=${c.lng}`:''));if(!r.ok)throw 0;
+async function photon(q,food){const c=here||(city().c?{lat:city().c[0],lng:city().c[1]}:null),r=await fetch('https://photon.komoot.io/api/?limit=6&q='+E(q)+(food?'&osm_tag=amenity:restaurant&osm_tag=amenity:cafe&osm_tag=amenity:bar&osm_tag=amenity:fast_food':'')+(c?`&lat=${c.lat}&lon=${c.lng}`:''),{signal:AbortSignal.timeout(4000)});if(!r.ok)throw 0;
  return(await r.json()).features.map(f=>{const p=f.properties,g=f.geometry.coordinates;return{n:p.name||[p.housenumber,p.street].filter(Boolean).join(' '),d:[p.street,p.district,p.city,p.country].filter(Boolean).join(', '),lat:g[1],lng:g[0]}}).filter(p=>p.n&&has(p))}
-let st;const sugs={to:[],from:[]};function suggest(w){clearTimeout(st);const q=$(w).value.trim();if(!hosted||q.length<3){$(w+'S').innerHTML='';return}
- st=setTimeout(async()=>{try{const l=await photon(q);if($(w).value.trim()!==q||document.activeElement!==$(w))return;sugs[w]=l;$(w+'S').innerHTML=l.map((p,i)=>`<button data-sug="${w}" data-i="${i}">${esc(p.n)}<span class="note">&ensp;${esc(p.d)}</span></button>`).join('')}catch{}},300)}
+async function nomi(q){const c=city().c,r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&accept-language=en&q='+E(q)+(c?`&bounded=1&viewbox=${c[1]-.8},${c[0]+.8},${c[1]+.8},${c[0]-.8}`:''),{signal:AbortSignal.timeout(8000)});if(!r.ok)throw 0;const x=(await r.json())[0];return x&&{lat:+x.lat,lng:+x.lon}}
+// Restaurants and places ship with the page (places-<city>.json, from OpenStreetMap) so typing works without a search service
+const LIST={},KN={r:'Restaurant',m:'Station',s:'Station',l:'Shopping',x:'Airport',a:'Area',v:'Sight',h:'Hotel',g:'Place',w:'Place of worship',b:'Building'},KW={x:0,l:0,m:1,v:1,a:1,h:2,g:2,s:2,w:4,b:4};
+const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f'’`.]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+async function load(){const id=city().id;if(!hosted||id in LIST||!['dubai','mumbai'].includes(id))return;LIST[id]=null;
+ try{const j=await(await fetch(`places-${id}.json`)).json(),f=(l,k)=>l.map(x=>({n:x[0],a:j.areas[x[1]]||'',lat:x[2],lng:x[3],k:k||x[4],q:' '+norm(x[0]),z:' '+norm(j.areas[x[1]]||'')}));LIST[id]={r:f(j.r,'r'),p:f(j.p)};soon()}catch{delete LIST[id]}}
+function find1(q,w){q=norm(q);if(q.length<2)return[];const L=LIST[city().id],ts=q.split(' '),c=here||(city().c?{lat:city().c[0],lng:city().c[1]}:null),out=[];
+ for(const p of w==='rest'?L?.r||[]:[...places().filter(has).map(p=>({...p,k:'l',mine:1,q:' '+norm(p.n),z:''})),...(L?.p||[]),...(L?.r||[])]){if(!ts.every(t=>p.q.includes(' '+t)||p.z.includes(' '+t))||!ts.some(t=>p.q.includes(' '+t)))continue;
+  out.push([(p.q===' '+q?-2:p.q.startsWith(' '+q)?0:p.q.includes(' '+q)?2:4)+(p.mine?-1:w==='rest'?0:p.k==='r'?3:KW[p.k])+(c?Math.min(2,dist(c,p)/20):0),p])}
+ const got=[];for(const[,p]of out.sort((a,b)=>a[0]-b[0])){if(!got.some(o=>o.q===p.q&&dist(o,p)<.6||o.mine&&p.k!=='r'&&dist(o,p)<.4&&(o.q.includes(p.q)||p.q.includes(o.q))))got.push(p);if(got.length>7)break}
+ return got.map(p=>({n:p.n,d:[p.a,p.mine?'':KN[p.k]].filter(Boolean).join(', '),a:p.a,lat:p.lat,lng:p.lng}))}
+const known=(q,w='to')=>find1(q,w);
+const search=async q=>{let x;try{x=(await photon(q))[0]}catch{}const c=city().c;return x&&(!c||dist(x,{lat:c[0],lng:c[1]})<150)?x:await nomi(q)||x};
+let st;const sugs={to:[],from:[],rest:[]};function suggest(w){clearTimeout(st);const q=$(w).value.trim();const l0=known(q,w),show=l=>{sugs[w]=l;$(w+'S').innerHTML=l.map((p,i)=>`<button data-sug="${w}" data-i="${i}">${esc(p.n)}<span class="note">&ensp;${esc(p.d||'')}</span></button>`).join('')};show(l0);if(!hosted||q.length<3||(w==='rest'?LIST[city().id]:l0.length>5))return;
+ st=setTimeout(async()=>{try{const l=(await photon(q,w==='rest')).map(p=>({...p,a:p.d}));if($(w).value.trim()!==q||document.activeElement!==$(w))return;show([...l0,...l.filter(p=>!l0.some(o=>dist(o,p)<.2))].slice(0,7))}catch{}},300)}
 async function resolve(w){const p=trip()[w];if(!p||has(p)||seek[w]===p.n)return;const c=city(),g=c.id+'|'+p.n.toLowerCase();if(S.geo[g]){trip()[w]={...S.geo[g]};keep();return draw()}
  if(!hosted&&!(sample&&lim.webSearch))return;seek[w]=p.n;placeNote(w);let q=null;
- try{if(hosted)q=(await photon(p.n))[0];else{const x=await sample.json(`Find the map coordinates of this place in or near ${c.n}: "${p.n}". Search the web and use coordinates printed in a source. Reply with JSON only: {"lat":number,"lng":number}, or {"lat":null} if you cannot find it.`,{webSearch:true});if(typeof x?.lat==='number'&&typeof x?.lng==='number'&&Math.abs(x.lat)<=90&&Math.abs(x.lng)<=180)q=x}}catch(e){say(hosted?'Place search did not answer. Try again.':why(e))}
- seek[w]='';if(q){const v={n:p.n,lat:q.lat,lng:q.lng,guess:1};S.geo[g]=v;const ks=Object.keys(S.geo);if(ks.length>60)delete S.geo[ks[0]];if(S.trip[c.id]?.[w]===p)S.trip[c.id][w]={...v}}keep();draw()}
-function drawBoard(){$('rides').hidden=!ride();$('board').hidden=ride();if(ride())return drawRides();
+ try{if(hosted)q=known(p.n)[0]||await search(p.n);else{const x=await sample.json(`Find the map coordinates of this place in or near ${c.n}: "${p.n}". Search the web and use coordinates printed in a source. Reply with JSON only: {"lat":number,"lng":number}, or {"lat":null} if you cannot find it.`,{webSearch:true});if(typeof x?.lat==='number'&&typeof x?.lng==='number'&&Math.abs(x.lat)<=90&&Math.abs(x.lng)<=180)q=x}}catch(e){say(hosted?'Place search did not answer. Try again.':why(e))}
+ seek[w]='';if(q){const v={n:q.n||p.n,lat:q.lat,lng:q.lng,guess:1};S.geo[g]=v;const ks=Object.keys(S.geo);if(ks.length>60)delete S.geo[ks[0]];if(S.trip[c.id]?.[w]===p)S.trip[c.id][w]={...v}}keep();draw()}
+function drawBoard(){load();restNote();$('rides').hidden=$('tip').hidden=!ride();$('board').hidden=ride();if(ride())return drawRides();
  const k=kk(),fs=fares(),t=goal(),W=ride()?'fare':S.mode==='food'?'total':'discount',lab=ride()?KIND[k]+' fare, '+city().cur:S.mode==='food'?'Total to pay, '+city().cur:DINE.bill;
  const rows=mine().map(a=>{const f=fs[a.id]?.[k],cs=usable(a,k),c=cs.find(c=>c.k===S.use[a.id+k]);return{a,f,cs,c,fin:f?(c?cut(base(f),c):base(f)):null}}).sort((x,y)=>(x.fin??1e12)-(y.fin??1e12));
  const got=rows.filter(r=>r.f),next=rows.find(r=>!r.f);
@@ -235,16 +256,33 @@ function drawBoard(){$('rides').hidden=!ride();$('board').hidden=ride();if(ride(
   ${r.cs.length?`<select data-use="${esc(r.a.id)}" aria-label="Offer code for ${esc(r.a.n)}" style="margin-top:8px"><option value="">No code</option>${r.cs.map(c=>`<option value="${esc(c.k)}" ${c===r.c?'selected':''}>${esc(c.code||'Offer')}${r.f?', '+esc(money(cut(base(r.f),c))):''}</option>`).join('')}</select>`:''}</div>
   <div class="act"><a class="btn ${best||(!got.length&&i===0)||r===next?'go':''}" target="_blank" rel="noopener" data-open="${esc(r.a.id)}" href="${esc(link(r.a))}">${r.f?(S.mode==='food'?'Order in ':'Book in '):'Open '}${esc(r.a.n)}</a></div></div>`}).join('');
  $('meter').textContent=S.mode==='food'?'Type totals before any code you pick here, or it is counted twice. Compare the final total: packing, delivery and platform fees differ between apps, and so do menu prices.':'Percentages are taken off your expected bill. Check whether the restaurant applies it to drinks and taxes.'}
+// Road distance and toll gates from a free OpenStreetMap router; straight line x1.35 until it answers
+const GATES=[['Al Barsha',1,25.11577,55.19190,25.11662,55.19261],['Al Safa',2,25.19350,55.26199,25.19366,55.26196],['Al Safa',2,25.17829,55.24755,25.17829,55.24755],['Al Garhoud Bridge',3,25.23066,55.33573,25.23098,55.33555],['Al Maktoum Bridge',4,25.25302,55.32226,25.25399,55.32270],['Airport Tunnel',5,25.24923,55.38708,25.24923,55.38708],['Al Mamzar',6,25.28619,55.35890,25.28569,55.35928],['Al Mamzar',6,25.29614,55.36130,25.29772,55.36154],['Jebel Ali',7,25.02787,55.10161,25.02793,55.10128],['Business Bay Crossing',8,25.22388,55.34139,25.22426,55.34131]];
+const roads={};const rk=(f,t)=>[f.lat,f.lng,t.lat,t.lng].map(x=>x.toFixed(3)).join();
+const kms=(f,t)=>roads[rk(f,t)]?.km||dist(f,t)*1.35;
+const near=(g,a,b,la,ln)=>{const kx=111320*Math.cos(la*Math.PI/180),ax=(a[0]-ln)*kx,ay=(a[1]-la)*110570,bx=(b[0]-ln)*kx,by=(b[1]-la)*110570,dx=bx-ax,dy=by-ay,u=Math.max(0,Math.min(1,-(ax*dx+ay*dy)/(dx*dx+dy*dy||1)));return Math.hypot(ax+u*dx,ay+u*dy)};
+async function road(f,t){const k=rk(f,t);if(!hosted||k in roads||dist(f,t)>300)return;roads[k]=null;
+ try{const r=await fetch(`https://router.project-osrm.org/route/v1/driving/${f.lng.toFixed(5)},${f.lat.toFixed(5)};${t.lng.toFixed(5)},${t.lat.toFixed(5)}?overview=full&geometries=geojson`,{signal:AbortSignal.timeout(8000)});if(!r.ok)return;const q=(await r.json()).routes?.[0];if(!(q?.distance>0))return;
+  const l=q.geometry.coordinates,hit=new Map();if(city().id==='dubai')for(const g of GATES)for(let i=1;i<l.length&&!hit.has(g[1]);i++)if(Math.min(near(g,l[i-1],l[i],g[2],g[3]),near(g,l[i-1],l[i],g[4],g[5]))<35)hit.set(g[1],g[0]);
+  roads[k]={km:q.distance/1000,gates:[...hit.values()]};soon()}catch{}}
+const salik=d=>{const h=d.getHours();return h>=1&&h<6?0:d.getDay()&&(h>=6&&h<10||h>=16&&h<20)?6:4};
+function dubaiNote(f,t){const g=roads[rk(f,t)]?.gates,n=clock(),out=[];
+ if(g?.length){const v=salik(n)*g.length;out.push(v?`Salik adds about AED ${v} on every option (${g.join(', ')}).`:`This route passes Salik gates (${g.join(', ')}), which are free until 6 am.`)}
+ if(!fromAir()){const a=flag(n);for(let i=1;i<=3;i++){const d=clock(i);if(a-flag(d)>=3){const h=d.getHours();out.push(`Taxis booked after ${h%12||12} ${h<12?'am':'pm'} start AED ${a-flag(d)} cheaper.`);break}}}
+ const M=(LIST.dubai?.p||[]).filter(p=>p.k==='m'),st=x=>M.map(p=>({p,d:dist(x,p)})).sort((a,b)=>a.d-b.d)[0],a=st(f),b=st(t);
+ if(a&&b&&a.d<1&&b.d<1&&a.p.n!==b.p.n)out.push(`Cheaper by metro: ${a.p.n} to ${b.p.n}, AED 3 to 7.50 with a Silver Nol card.`);
+ return out.join(' ')}
 const start=()=>trip().from||here,opts=()=>{const l=(OPTS[city().id]||[]).filter(o=>on().includes(o.app)),ids=new Set(l.map(o=>o.app));for(const a of mine())if(!ids.has(a.id))l.push(none(a.id,a.n,'car'));
  for(const[k,v]of Object.entries(S.real[tkey()]||{}))if(!l.some(o=>o.app+'~'+o.n===k)&&on().includes(k.split('~')[0]))l.push(none(k.split('~')[0],v.n,v.t));return l.map(o=>({...o,id:o.app+'~'+o.n}))};
-function setReal(id,n,t,v){const k=tkey(),o=S.real[k]||(S.real[k]={});if(v>0){o[id]={n,t,v,at:Date.now()};const p=opts().find(o=>o.id===id),f=start(),e=trip().to;if(p?.est&&has(f)&&has(e)){const q=v/p.est(dist(f,e)*1.35);if(q>.3&&q<4)S.learn[id]=S.learn[id]?{q:S.learn[id].q*.6+q*.4,n:S.learn[id].n+1}:{q,n:1}}}else delete o[id];const ks=Object.keys(S.real);if(ks.length>12)delete S.real[ks.find(x=>x!==k)];keep()}
-function drawRides(){const c=city(),f=start(),t=trip().to,ok=has(f)&&has(t),km=ok?dist(f,t)*1.35:0,real=S.real[tkey()]||{};
+function setReal(id,n,t,v){const k=tkey(),o=S.real[k]||(S.real[k]={});if(v>0){o[id]={n,t,v,at:Date.now()};const p=opts().find(o=>o.id===id),f=start(),e=trip().to;if(p?.est&&has(f)&&has(e)){const q=v/p.est(kms(f,e));if(q>.3&&q<4)S.learn[id]=S.learn[id]?{q:S.learn[id].q*.6+q*.4,n:S.learn[id].n+1}:{q,n:1}}}else delete o[id];const ks=Object.keys(S.real);if(ks.length>12)delete S.real[ks.find(x=>x!==k)];keep()}
+function drawRides(){const c=city(),f=start(),t=trip().to,ok=has(f)&&has(t),km=ok?kms(f,t):0,real=S.real[tkey()]||{};
+ if(ok)road(f,t);$('tip').textContent=ok&&c.id==='dubai'?dubaiNote(f,t):'';
  $('cmp').hidden=!c.inr;
  let l=opts();const ts=[...new Set(l.map(o=>o.t))];if(S.ot!=='all'&&!ts.includes(S.ot))S.ot='all';
  $('kinds').innerHTML=['all',...Object.keys(KIND).filter(k=>ts.includes(k))].map(k=>`<button data-kind="${k}" aria-pressed="${k===S.ot}">${k==='all'?'All':KIND[k]}</button>`).join('');
  l=l.filter(o=>S.ot==='all'||o.t===S.ot).map(o=>{const R=real[o.id],q=S.learn[o.id],e=ok&&o.est?o.est(km)*(q?q.q:1):null,p=R?R.v:e,cs=p?usable({id:o.app},o.t).map(x=>({x,v:cut(p,x)})).filter(y=>y.v<p).sort((a,b)=>a.v-b.v):[],w=cs.find(y=>S.codes.mark[y.x.k]==='ok');return{o,R,q,e,p,cd:w||cs[0],w,fin:w?w.v:p}})
-  .sort((a,b)=>(a.fin??1e12)-(b.fin??1e12)||(a.cd?.v??1e12)-(b.cd?.v??1e12));
- $('guide').textContent=!l.length?'Choose at least one app below.':!t?'Enter where you are going to see every option.':!has(t)?'Finding your destination.':!has(f)?'Add where you are starting from to see fares.':OPTS[c.id]?`About ${Math.round(km)} km. ${Object.keys(real).length?'Fares marked “real” came from the apps.':'These are estimates, cheapest first. The app shows the exact fare when you open it.'}`:`About ${Math.round(km)} km. No published rates are loaded for ${c.n}, so open an app for its fare.`;
+  .sort((a,b)=>(a.fin??1e12)-(b.fin??1e12)||(a.o.hi||9)-(b.o.hi||9)||(a.cd?.v??1e12)-(b.cd?.v??1e12));
+ $('guide').textContent=!l.length?'Choose at least one app below.':!t?'Enter where you are going to see every option.':!has(t)?seek.to?'Finding your destination.':'Pick your destination from the list, or try a fuller name.':!has(f)?'Add where you are starting from to see fares.':OPTS[c.id]?`About ${Math.round(km)} km. ${Object.keys(real).length?'Fares marked “real” came from the apps.':'These are estimates, cheapest first. The app shows the exact fare when you open it.'}`:`About ${Math.round(km)} km. No published rates are loaded for ${c.n}, so open an app for its fare.`;
  $('rides').innerHTML=l.map((r,i)=>{const a=apps().find(a=>a.id===r.o.app),b=i===0&&r.p,cd=r.cd;
   return `<div class="opt ${b?'best':''}"><div><b>${esc(r.o.n)}</b><div class="note">${esc(KIND[r.o.t]||'')}${b?(r.p&&l[1]?.fin-r.fin<1?'':', <span class="tag">cheapest</span>'):''}</div></div>
   <div>${r.p?`<div class="price">${r.R?'':'~'}${esc(money(r.fin,0))}${r.w?`<s>${esc(money(r.p,0))}</s>`:''}</div><div class="note">${r.R?`Real, ${mins(r.R.at)<1?'just now':mins(r.R.at)+' min ago'}`:r.q?'Adjusted by your past fares':esc(money(r.e*r.o.lo,0))+' to '+esc(money(r.e*r.o.hi,0))}</div>`:`<div class="note">${t&&OPTS[c.id]&&ok?'Usually more than a taxi. Fare is in the app.':'Fare is in the app'}</div>`}</div>
@@ -267,7 +305,6 @@ function draw(){
  $('bTitle').textContent=ride()?'Every option':S.mode==='food'?'Order totals':'Your bill';drawLive();
  $('city').innerHTML=cities().map(x=>`<option value="${esc(x.id)}">${esc(x.n)}</option>`).join('');$('city').value=c.id;$('cityName').textContent=c.n;
  for(const w of['from','to']){if(document.activeElement!==$(w))$(w).value=trip()[w]?.n||'';placeNote(w)}
- $('places').innerHTML=places().map(p=>`<option value="${esc(p.n)}">`).join('');
  const t=trip().to,sv=(S.places.by[c.id]||[]).some(p=>p.n===t?.n);$('save').disabled=!has(t);$('save').textContent=sv?'Forget destination':'Save destination';
  const rank=a=>on().includes(a.id)?0:(ride()?(c.on||[]).concat(c.near||[]):(c[S.mode]||[]).concat(c.near2||[])).includes(a.id)?1:2;
  $('pick').innerHTML=apps().filter(a=>fits(a)&&(!a.city||a.city===c.id||on().includes(a.id))).sort((a,b)=>rank(a)-rank(b)).map(a=>`<button data-app="${esc(a.id)}" aria-pressed="${on().includes(a.id)}">${esc(a.n)}</button>`).join('');
@@ -295,22 +332,24 @@ $('files').onchange=async e=>{const fs=[...e.target.files].slice(0,8);e.target.v
  b.disabled=false;b.textContent='Read prices from screenshots';draw()};
 $('shot').onclick=()=>$('files').click();$('find').onclick=find;
 $('city').onchange=e=>{S.setup.city=e.target.value;touch('setup');draw();resolve('to');resolve('from');auto()};
-for(const w of['from','to'])$(w).onchange=()=>{trip()[w]=parse($(w).value);if(coords($(w).value))$(w).value=trip()[w].n;keep();setTimeout(()=>{$(w+'S').innerHTML='';resolve(w)},250);soon()};
-for(const w of['from','to']){$(w).addEventListener('input',()=>suggest(w));$(w).addEventListener('keydown',e=>{if(e.key==='Enter')$(w).blur()})}
+for(const w of['from','to'])$(w).onchange=()=>{trip()[w]=parse($(w).value);if(coords($(w).value))$(w).value=trip()[w].n;keep();setTimeout(()=>{if(document.activeElement!==$(w))$(w+'S').innerHTML='';resolve(w)},250);soon()};
+for(const w of['from','to','rest']){$(w).addEventListener('input',()=>suggest(w));$(w).addEventListener('keydown',e=>{if(e.key==='Enter')$(w).blur()})}
 $('gps').onclick=()=>{trip().from=null;keep();locate();draw()};
-for(const i of['rest','items','bill'])$(i).onchange=()=>{const v=$(i).value.trim();meal()[i]=i==='bill'?parseFloat(v.replace(/[^\d.]/g,''))||0:v;keep();soon()};
+for(const i of['rest','items','bill'])$(i).onchange=()=>{const v=$(i).value.trim();meal()[i]=i==='bill'?parseFloat(v.replace(/[^\d.]/g,''))||0:v;if(i==='rest'){if(meal().at?.n!==v)delete meal().at;setTimeout(()=>{if(document.activeElement!==$('rest'))$('restS').innerHTML=''},250)}keep();soon()};
 $('askB').onclick=()=>copy($('ask').textContent,'Copied. Paste it into a new Claude chat.');
 $('swap').onclick=()=>{const t=trip();[t.from,t.to]=[t.to,t.from||(here&&{...here})||null];keep();draw()};
 $('clear').onclick=()=>{trip().to=null;keep();draw();$('to').focus()};
 $('save').onclick=()=>{const t=trip().to,l=S.places.by[city().id]||[];S.places.by[city().id]=l.some(p=>p.n===t.n)?l.filter(p=>p.n!==t.n):[...l,t];touch('places');draw()};
 $('hideNew').onchange=e=>{S.setup.hideNew=e.target.checked;touch('setup');draw()};
-addEventListener('click',e=>{const b=e.target.closest('[data-mode],[data-kind],[data-app],[data-open],[data-apply],[data-mark],[data-sug]');if(!b)return;const d=b.dataset;
+addEventListener('click',e=>{const b=e.target.closest('[data-mode],[data-kind],[data-app],[data-open],[data-apply],[data-mark],[data-sug],[data-cab]');if(!b)return;const d=b.dataset;
  if(d.mode){S.mode=d.mode;keep();draw();auto()}
  else if(d.kind){S.ot=d.kind;keep();draw()}
  else if(d.app){const l=on();S.setup.on[ck()]=l.includes(d.app)?l.filter(x=>x!==d.app):[...l,d.app];touch('setup');draw()}
  else if(d.open){const a=apps().find(a=>a.id===d.open),t=goal(),c=ride()?codes().find(c=>c.app===a.id&&c.code&&S.codes.mark[c.k]==='ok'):codes().find(c=>c.k===S.use[a.id+kk()]);if((ride()&&fills(a)&&c)||fares()[a.id]?.[kk()]&&c?.code)copy(c.code,c.code+' copied. Paste it under offers in '+a.n+'.');else if(t&&!fills(a))copy(t,'\u201c'+t+'\u201d copied. Paste it in '+a.n+'.')}
  else if(d.apply)copy(d.apply,d.apply+' copied. Paste it in the app if it is not filled in.');
  else if(d.mark){if(d.to==='gone')S.codes.list=S.codes.list.filter(c=>key(c)!==d.mark);if(d.to&&d.to!=='gone')S.codes.mark[d.mark]=d.to;else delete S.codes.mark[d.mark];touch('codes');draw()}
+ else if(d.cab){const a=meal().at;trip().to={n:meal().rest,lat:a.lat,lng:a.lng};S.mode='ride';$('to').value=meal().rest;keep();draw();scrollTo(0,0)}
+ else if(d.sug==='rest'){const p=sugs.rest[d.i],n=p.n+(p.a?', '+p.a:'');Object.assign(meal(),{rest:n,at:{n,lat:p.lat,lng:p.lng}});$('rest').value=n;$('restS').innerHTML='';keep();draw()}
  else if(d.sug){const p=sugs[d.sug][d.i];trip()[d.sug]={n:p.n,lat:p.lat,lng:p.lng};$(d.sug).value=p.n;$(d.sug+'S').innerHTML='';keep();draw()}});
 $('rides').addEventListener('change',e=>{const d=e.target.dataset;if(d.real){setReal(d.real,d.n,d.t,parseFloat(e.target.value.replace(/[^\d.]/g,'')));soon()}});
 $('board').addEventListener('change',e=>{const d=e.target.dataset;if(d.fare){let v=parseFloat(e.target.value.replace(/[^\d.]/g,''));if(S.mode==='table')v=Math.min(100,v);setFare(d.fare,kk(),v)}else if(d.use!==undefined){S.use[d.use+kk()]=e.target.value;keep()}soon()});

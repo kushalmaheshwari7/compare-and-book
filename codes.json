@@ -1,0 +1,373 @@
+{
+ "updated": "2026-12-25",
+ "codes": [
+  {
+   "city": "dubai",
+   "app": "zed",
+   "code": "ZED50",
+   "kind": "pct",
+   "val": 50,
+   "cap": 20,
+   "txt": "50% off your first taxi ride. Coupon sites list an AED 20 limit and in-app payment only.",
+   "isNew": true,
+   "src": "https://gozed.ae/",
+   "found": "2026-12-25"
+  },
+  {
+   "city": "dubai",
+   "app": "careem",
+   "code": "KSA15",
+   "txt": "Ride discount for new customers. The amount is not stated.",
+   "isNew": true,
+   "src": "https://ae.arabiccoupon.com/en/offers/careem",
+   "found": "2026-12-25"
+  },
+  {
+   "city": "dubai",
+   "app": "careem",
+   "code": "MAUAE2",
+   "txt": "Two free airport rides a year. Who qualifies is not stated.",
+   "src": "https://grabonuae.ae/careem-coupons/",
+   "found": "2026-12-25"
+  },
+  {
+   "city": "dubai",
+   "app": "uber",
+   "code": "",
+   "kind": "flat",
+   "val": 25,
+   "txt": "AED 25 off your first ride. The code is on the source page, last checked there on 18 November.",
+   "isNew": true,
+   "src": "https://saecoupons.net/s/uber-com-sae/",
+   "found": "2026-12-25"
+  },
+  {
+   "city": "mumbai",
+   "app": "uber",
+   "code": "GRABRIDES1226",
+   "kind": "pct",
+   "val": 50,
+   "types": [
+    "auto"
+   ],
+   "txt": "50% off your first 2 auto rides.",
+   "isNew": true,
+   "end": "2026-12-31",
+   "src": "https://www.grabon.in/uber-coupons/",
+   "found": "2026-12-25"
+  },
+  {
+   "city": "mumbai",
+   "app": "uber",
+   "code": "MUMAIR150",
+   "txt": "₹150 off your first airport ride.",
+   "isNew": true,
+   "src": "https://hexcode.in/uber-coupons/",
+   "found": "2026-12-25"
+  },
+  {
+   "city": "mumbai",
+   "app": "rapido",
+   "code": "RAPCASH",
+   "kind": "pct",
+   "val": 60,
+   "types": [
+    "bike"
+   ],
+   "txt": "60% off bike rides, plus 15% Rapido cashback.",
+   "end": "2026-12-31",
+   "src": "https://cashkaro.com/stores/rapido-coupons",
+   "found": "2026-12-25"
+  },
+  {
+   "city": "mumbai",
+   "app": "rapido",
+   "code": "SAVEE40",
+   "types": [
+    "bike"
+   ],
+   "txt": "Bike ride code. The amount is not stated.",
+   "src": "https://www.savee.in/shop/rapido/",
+   "found": "2026-12-25"
+  },
+  {
+   "city": "mumbai",
+   "app": "rapido",
+   "code": "SAVEEAUTO40",
+   "types": [
+    "auto"
+   ],
+   "txt": "Auto ride code. The amount is not stated.",
+   "src": "https://www.savee.in/shop/rapido/",
+   "found": "2026-12-25"
+  },
+  {
+   "city": "mumbai",
+   "app": "ola",
+   "code": "MUM50",
+   "kind": "flat",
+   "val": 50,
+   "types": [
+    "car"
+   ],
+   "txt": "₹50 off on eight Mini, Micro or Prime rides.",
+   "isNew": true,
+   "src": "https://hexcode.in/olacabs-coupons/",
+   "found": "2026-12-25"
+  },
+  {
+   "city": "mumbai",
+   "app": "ola",
+   "code": "",
+   "txt": "50% off between midnight and 6 am, up to ₹100. Last checked there in October.",
+   "src": "https://www.coupondekho.co.in/store/olacabs/",
+   "found": "2026-12-25"
+  },
+  {
+   "city": "mumbai",
+   "m": "food",
+   "app": "zomato",
+   "code": "GET150",
+   "kind": "flat",
+   "val": 150,
+   "txt": "₹150 off orders, listed for existing customers.",
+   "src": "https://www.grabon.in/zomato-coupons/",
+   "found": "2026-12-25"
+  },
+  {
+   "city": "delhi",
+   "m": "food",
+   "app": "zomato",
+   "code": "GET150",
+   "kind": "flat",
+   "val": 150,
+   "txt": "₹150 off orders, listed for existing customers.",
+   "src": "https://www.grabon.in/zomato-coupons/",
+   "found": "2026-12-25"
+  },
+  {
+   "city": "bengaluru",
+   "m": "food",
+   "app": "zomato",
+   "code": "GET150",
+   "kind": "flat",
+   "val": 150,
+   "txt": "₹150 off orders, listed for existing customers.",
+   "src": "https://www.grabon.in/zomato-coupons/",
+   "found": "2026-12-25"
+  },
+  {
+   "city": "mumbai",
+   "m": "food",
+   "app": "swiggy",
+   "code": "PNBCC",
+   "kind": "pct",
+   "val": 15,
+   "cap": 500,
+   "min": 399,
+   "txt": "15% off up to ₹500 on orders above ₹399 with a Punjab National Bank credit card.",
+   "src": "https://promocodeclub.com/swiggy-food-app-coupons-offers/",
+   "found": "2026-12-25"
+  },
+  {
+   "city": "delhi",
+   "m": "food",
+   "app": "swiggy",
+   "code": "PNBCC",
+   "kind": "pct",
+   "val": 15,
+   "cap": 500,
+   "min": 399,
+   "txt": "15% off up to ₹500 on orders above ₹399 with a Punjab National Bank credit card.",
+   "src": "https://promocodeclub.com/swiggy-food-app-coupons-offers/",
+   "found": "2026-12-25"
+  },
+  {
+   "city": "bengaluru",
+   "m": "food",
+   "app": "swiggy",
+   "code": "PNBCC",
+   "kind": "pct",
+   "val": 15,
+   "cap": 500,
+   "min": 399,
+   "txt": "15% off up to ₹500 on orders above ₹399 with a Punjab National Bank credit card.",
+   "src": "https://promocodeclub.com/swiggy-food-app-coupons-offers/",
+   "found": "2026-12-25"
+  },
+  {
+   "city": "mumbai",
+   "m": "table",
+   "app": "swiggy",
+   "code": "",
+   "kind": "pct",
+   "val": 10,
+   "txt": "10% off Swiggy Dineout bills with an HDFC Bank credit card. Listed by HDFC itself.",
+   "end": "2026-12-31",
+   "src": "https://offers.smartbuy.hdfc.bank.in/offer_details/swiggy-dineout/26020",
+   "found": "2026-12-25"
+  },
+  {
+   "city": "delhi",
+   "m": "table",
+   "app": "swiggy",
+   "code": "",
+   "kind": "pct",
+   "val": 10,
+   "txt": "10% off Swiggy Dineout bills with an HDFC Bank credit card. Listed by HDFC itself.",
+   "end": "2026-12-31",
+   "src": "https://offers.smartbuy.hdfc.bank.in/offer_details/swiggy-dineout/26020",
+   "found": "2026-12-25"
+  },
+  {
+   "city": "bengaluru",
+   "m": "table",
+   "app": "swiggy",
+   "code": "",
+   "kind": "pct",
+   "val": 10,
+   "txt": "10% off Swiggy Dineout bills with an HDFC Bank credit card. Listed by HDFC itself.",
+   "end": "2026-12-31",
+   "src": "https://offers.smartbuy.hdfc.bank.in/offer_details/swiggy-dineout/26020",
+   "found": "2026-12-25"
+  },
+  {
+   "city": "mumbai",
+   "m": "table",
+   "app": "swiggy",
+   "code": "DINE150",
+   "kind": "pct",
+   "val": 50,
+   "txt": "50% off Dineout bookings.",
+   "isNew": true,
+   "end": "2026-12-31",
+   "src": "https://www.grabon.in/swiggy-coupons/",
+   "found": "2026-12-25"
+  },
+  {
+   "city": "delhi",
+   "m": "table",
+   "app": "swiggy",
+   "code": "DINE150",
+   "kind": "pct",
+   "val": 50,
+   "txt": "50% off Dineout bookings.",
+   "isNew": true,
+   "end": "2026-12-31",
+   "src": "https://www.grabon.in/swiggy-coupons/",
+   "found": "2026-12-25"
+  },
+  {
+   "city": "bengaluru",
+   "m": "table",
+   "app": "swiggy",
+   "code": "DINE150",
+   "kind": "pct",
+   "val": 50,
+   "txt": "50% off Dineout bookings.",
+   "isNew": true,
+   "end": "2026-12-31",
+   "src": "https://www.grabon.in/swiggy-coupons/",
+   "found": "2026-12-25"
+  },
+  {
+   "city": "mumbai",
+   "m": "table",
+   "app": "swiggy",
+   "code": "DINEOUT",
+   "kind": "flat",
+   "val": 200,
+   "txt": "₹200 off restaurant bills. Another site says new customers only.",
+   "end": "2026-12-31",
+   "src": "https://zoutons.com/swiggy-coupons",
+   "found": "2026-12-25"
+  },
+  {
+   "city": "delhi",
+   "m": "table",
+   "app": "swiggy",
+   "code": "DINEOUT",
+   "kind": "flat",
+   "val": 200,
+   "txt": "₹200 off restaurant bills. Another site says new customers only.",
+   "end": "2026-12-31",
+   "src": "https://zoutons.com/swiggy-coupons",
+   "found": "2026-12-25"
+  },
+  {
+   "city": "bengaluru",
+   "m": "table",
+   "app": "swiggy",
+   "code": "DINEOUT",
+   "kind": "flat",
+   "val": 200,
+   "txt": "₹200 off restaurant bills. Another site says new customers only.",
+   "end": "2026-12-31",
+   "src": "https://zoutons.com/swiggy-coupons",
+   "found": "2026-12-25"
+  },
+  {
+   "city": "mumbai",
+   "m": "table",
+   "app": "eazydiner",
+   "code": "",
+   "kind": "pct",
+   "val": 15,
+   "cap": 2000,
+   "min": 10000,
+   "txt": "15% off up to ₹2,000 on bills of ₹10,000 or more, paid in the app with an American Express Corporate Card. Listed by American Express itself.",
+   "end": "2026-12-31",
+   "src": "https://www.americanexpress.com/en-in/business/savings-pass/dining/pan-india.eazydiner.html",
+   "found": "2026-12-25"
+  },
+  {
+   "city": "delhi",
+   "m": "table",
+   "app": "eazydiner",
+   "code": "",
+   "kind": "pct",
+   "val": 15,
+   "cap": 2000,
+   "min": 10000,
+   "txt": "15% off up to ₹2,000 on bills of ₹10,000 or more, paid in the app with an American Express Corporate Card. Listed by American Express itself.",
+   "end": "2026-12-31",
+   "src": "https://www.americanexpress.com/en-in/business/savings-pass/dining/pan-india.eazydiner.html",
+   "found": "2026-12-25"
+  },
+  {
+   "city": "bengaluru",
+   "m": "table",
+   "app": "eazydiner",
+   "code": "",
+   "kind": "pct",
+   "val": 15,
+   "cap": 2000,
+   "min": 10000,
+   "txt": "15% off up to ₹2,000 on bills of ₹10,000 or more, paid in the app with an American Express Corporate Card. Listed by American Express itself.",
+   "end": "2026-12-31",
+   "src": "https://www.americanexpress.com/en-in/business/savings-pass/dining/pan-india.eazydiner.html",
+   "found": "2026-12-25"
+  },
+  {
+   "city": "dubai",
+   "m": "food",
+   "app": "talabat",
+   "code": "",
+   "kind": "flat",
+   "val": 30,
+   "txt": "AED 30 off your first order.",
+   "isNew": true,
+   "src": "https://www.everysaving.ae/shop/talabat.com",
+   "found": "2026-12-25"
+  },
+  {
+   "city": "dubai",
+   "m": "food",
+   "app": "deliveroo",
+   "code": "DCM11NEW",
+   "txt": "Up to 50% off food and grocery orders. The exact amount is not stated.",
+   "src": "https://www.collectoffers.com/uae/deliveroo",
+   "found": "2026-12-25"
+  }
+ ]
+}

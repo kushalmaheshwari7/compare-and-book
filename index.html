@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Compare and book</title>
+<meta name="claude:search" content="A price comparison tool with three modes: cabs, food delivery and table booking. Pick a city and the apps you use, enter a destination or a restaurant, and see every ride option ranked by estimated fare, or order totals side by side. Lists promo codes per app with sources, copy and apply buttons. Taxi-yellow or tomato header, white board of rows. Also called a cab fare comparer, food delivery price checker or booking aggregator.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Compare">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1a16);--ink:light-dark(#17160f,#f6f2e4);--soft:light-dark(#5d5a4c,#b9b3a0);--line:light-dark(#dcd8c8,#403d33);--field:light-dark(#fff,#262419);--pick:light-dark(#fff4bf,#3a3417);--red:light-dark(#c8102e,#ff7d86);--cab:#ffcf12;--cabink:#17160f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,"Segoe UI",sans-serif;overflow-x:clip}
+.w{max-width:900px;margin:auto;padding:0 16px}
+header{background:var(--cab);color:var(--cabink);padding:22px 0 24px}
+.check{height:16px;background:repeating-conic-gradient(#17160f 0 25%,#fff 0 50%) 0 0/16px 16px}
+h1{font-size:clamp(32px,6vw,44px);line-height:1.05;font-weight:800;margin:0}
+h2{font-size:25px;line-height:1.15;font-weight:800;margin:0}
+h3{font-size:18px;margin:22px 0 4px}
+section{padding:28px 0 4px}p{margin:6px 0;max-width:68ch}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sp{justify-content:space-between}
+button,.btn,select,input{font:inherit;min-height:44px;border-radius:8px;border:1.5px solid var(--ink);background:var(--field);color:var(--ink);padding:8px 14px}
+button,.btn{cursor:pointer;font-weight:600;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
+input,select{width:100%;font-size:16px}
+input[type=checkbox]{width:22px;min-height:22px;height:22px;accent-color:var(--ink);margin:0}
+.go{background:var(--cab);color:var(--cabink);border-color:var(--cabink)}
+.quiet{border-color:var(--line);font-weight:400}
+[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+:focus-visible{outline:3px solid #0a6cff;outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+header button,header input,header select{background:#fff;color:#17160f;border-color:#17160f}
+header [aria-pressed=true]{background:#17160f;color:#fff}
+label{font-weight:600;display:block}
+.trip{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.note{font-size:14px;color:var(--soft);margin:4px 0}header .note{color:#3b3310}
+a{color:inherit}.note button{min-height:44px;font-size:14px;padding:4px 10px}
+.app{display:grid;grid-template-columns:1.2fr 1fr auto;gap:10px 16px;align-items:center;padding:16px 12px;border-bottom:1px solid var(--line)}
+.app.best{background:var(--pick);border-radius:10px;border-color:transparent}
+.app b{font-size:19px}.price{font-size:30px;font-weight:800;line-height:1.1}.price s{font-size:16px;font-weight:400;color:var(--soft);margin-left:6px}
+.app .act{display:grid;gap:8px;width:168px}.tag{color:var(--red);font-weight:600}
+.code{display:grid;grid-template-columns:1fr auto;gap:6px 16px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.code strong{font-size:19px;letter-spacing:.02em;border:1.5px dashed var(--ink);border-radius:6px;padding:2px 8px;overflow-wrap:anywhere}
+.off{opacity:.55}.off strong{text-decoration:line-through}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end;margin:12px 0}
+details{border-bottom:1px solid var(--line);padding:6px 0}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+summary::before{content:"+";width:22px;font-weight:800}[open]>summary::before{content:"–"}
+#msg{position:fixed;left:16px;right:16px;bottom:16px;max-width:560px;margin:auto;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:8px;z-index:5}
+[hidden]{display:none!important}
+footer{padding:20px 0 90px}
+[data-m=food],[data-m=table]{--cab:#ff8261;--pick:light-dark(#ffe4db,#40261d)}[data-m=food] .check,[data-m=table] .check{background-image:repeating-conic-gradient(#c8102e 0 25%,#fff 0 50%)}
+.opt{display:grid;grid-template-columns:1.3fr 1fr 150px;gap:4px 16px;align-items:center;padding:14px 12px;border-bottom:1px solid var(--line)}
+.opt.best{background:var(--pick);border-radius:10px;border-color:transparent}.opt b{font-size:19px}.opt .price{font-size:26px}.opt .x{grid-column:1/-1}.opt .btn{width:100%}
+.opt details{border:0;padding:0;font-size:14px}.opt summary{font-weight:400;color:var(--soft);text-decoration:underline}.opt summary::before{content:none}.opt details input{max-width:180px}
+.sug button{width:100%;justify-content:flex-start;text-align:left;font-weight:400;margin-top:4px}#to{font-size:20px;min-height:56px}#ride{grid-template-columns:1.4fr 1fr}
+main{display:flex;flex-direction:column}#live{order:-1}
+pre{white-space:pre-wrap;border:1.5px dashed var(--line);border-radius:8px;padding:12px;font:inherit;font-size:15px;margin:10px 0}ol{padding-left:22px;margin:6px 0}
+@media(max-width:620px){.app{grid-template-columns:1fr 1fr;padding:14px 10px}.app .act{grid-column:1/-1;width:auto;grid-template-columns:1fr}.trip,#ride{grid-template-columns:1fr}.opt{grid-template-columns:1.2fr 1fr;padding:14px 10px}.opt .go2{grid-column:1/-1}.code{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="w">
+ <div class="row sp"><h1>Compare and book</h1><label for="city" hidden>City</label><select id="city" aria-label="City" style="width:auto;font-weight:600"></select></div>
+ <div class="row" id="modes" role="group" aria-label="What to compare" style="margin-top:14px"></div>
+ <div class="trip" id="meal"><div><label for="rest">Restaurant</label><input id="rest" autocomplete="off" placeholder="Name and area"></div>
+  <div id="itemsBox"><label for="items">Order</label><input id="items" autocomplete="off" placeholder="2 chicken biryani, 1 raita"></div>
+  <div id="billBox"><label for="bill">Expected bill, <span id="billCur"></span></label><input id="bill" inputmode="decimal" autocomplete="off"></div></div>
+ <div class="trip" id="ride">
+  <div><label for="to">Where to?</label><input id="to" list="places" autocomplete="off" enterkeyhint="search" placeholder="Destination"><div class="sug" id="toS"></div><div class="note" id="toN"></div></div>
+  <div><label for="from">From</label><input id="from" list="places" autocomplete="off" style="min-height:56px" placeholder="My location"><div class="sug" id="fromS"></div><div class="note" id="fromN"></div></div>
+ </div>
+ <datalist id="places"></datalist>
+ <div class="row" id="rideB" style="margin-top:10px"><button id="swap">Swap</button><button id="gps">Use my location</button><button id="save">Save destination</button><button id="clear">Clear</button></div>
+</div></header><div class="check"></div>
+<main class="w">
+<section><h2 id="bTitle">Fares</h2>
+ <p class="note" id="guide"></p>
+ <div class="row" id="kinds" role="group" aria-label="Ride type" style="margin:10px 0"></div>
+ <p id="cmp" hidden>For live fares from your own accounts, coupons included, use <a target="_blank" rel="noopener" href="https://apps.apple.com/in/app/comparify-cabs-groceries/id6757003836">Comparify on the App Store</a>. It covers Uber, Ola, Rapido, Namma Yatri and Bharat Taxi.</p><div id="rides"></div><div id="board"></div>
+ <p class="note" id="meter"></p>
+ <div id="shotBox" hidden><button id="shot">Read prices from screenshots</button><input type="file" id="files" accept="image/*" multiple hidden>
+ <p class="note">Screenshot the price screen in each app, then choose them all at once. Claude fills in the numbers; check them before you book.</p></div>
+</section>
+<section id="live" hidden><h2>Get live prices in a Claude chat</h2>
+ <p>Zomato and Swiggy have official Claude connectors that read real menus, build a cart, check offers and place the order. Connect them once, then paste this into a new chat.</p>
+ <pre id="ask"></pre><button class="go" id="askB">Copy this request</button>
+ <details><summary>How to connect them</summary><ol><li>In Claude, open Settings, then Connectors.</li><li id="zoLi">Find Zomato in the directory and sign in.</li><li>Choose Add custom connector for Swiggy and use <code id="swU"></code>. Sign in with your Swiggy phone number.</li></ol><p class="note" id="liveN"></p></details>
+</section>
+<section><h2>My apps in <span id="cityName"></span></h2>
+ <div class="row" id="pick" style="margin:12px 0"></div>
+ <details><summary>Add another app or city</summary>
+  <form class="form" id="appForm"><div><label for="aName">App name</label><input id="aName" data-d required maxlength="30"></div><div><label for="aUrl">Its website or link</label><input id="aUrl" data-d placeholder="https://" required></div><button>Add app</button></form>
+  <p class="note">If the app documents a booking link, you can use {to_lat}, {to_lng}, {to_name}, {from_lat} and {from_lng} in it.</p>
+  <form class="form" id="cityForm"><div><label for="cName">City</label><input id="cName" data-d required maxlength="30"></div><div><label for="cCur">Currency code</label><input id="cCur" data-d placeholder="EUR" required pattern="[A-Za-z]{3}"></div><button>Add city</button></form>
+ </details>
+</section>
+<section><div class="row sp"><h2>Offer codes</h2><button id="find" hidden>Search for new codes</button></div>
+ <p class="note" id="codeN" role="status"></p>
+ <label class="row" for="hideNew" style="font-weight:400"><input type="checkbox" id="hideNew"> Hide codes for new customers only</label>
+ <div id="codes"></div>
+ <details><summary>Add a code from your app or inbox</summary>
+  <form class="form" id="codeForm"><div><label for="kApp">App</label><select id="kApp"></select></div><div><label for="kCode">Code</label><input id="kCode" data-d required maxlength="24"></div><div><label for="kKind">Discount</label><select id="kKind"><option value="pct">Percent off</option><option value="flat">Amount off</option></select></div><div><label for="kVal">Value</label><input id="kVal" data-d type="number" min="0" step="any" inputmode="decimal" required></div><div><label for="kCap">Most it takes off</label><input id="kCap" data-d type="number" min="0" step="any" inputmode="decimal" placeholder="No limit"></div><div><label for="kEnd">Ends</label><input id="kEnd" data-d type="date"></div><button>Add code</button></form>
+ </details>
+</section>
+<footer><p class="note">These apps do not offer other apps a feed of live prices, so prices come from the apps themselves. You always confirm and pay inside the app you choose. <span id="sync"></span></p><p class="note" id="priv" hidden>What you save stays on this phone. Place searches, with your approximate area, go to <a href="https://photon.komoot.io/" target="_blank" rel="noopener">Photon</a>, which uses © OpenStreetMap data. The page keeps no record of your trips anywhere else.</p></footer>
+</main><div id="msg" role="status" hidden></div>
+<script>
+{
+const $=i=>document.getElementById(i),esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),E=encodeURIComponent;
+const p2=n=>String(n).padStart(2,'0'),today=()=>{const d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())};
+const ua=navigator.userAgent,OS=/Android/i.test(ua)?'a':/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1)?'i':'';
+const APPS=[
+ {id:'uber',n:'Uber',full:1},{id:'ola',n:'Ola',full:1},
+ {id:'rapido',n:'Rapido',a:'com.rapido.passenger',i:1198464606,w:'https://www.rapido.bike/'},
+ {id:'careem',n:'Careem',m:['ride','food','table'],a:'com.careem.acma',i:592978487,w:'https://www.careem.com/en-AE/ride'},
+ {id:'zed',n:'Zed',a:'com.zed.customer',i:1633787405,w:'https://gozed.ae/'},
+ {id:'bolt',n:'Bolt',a:'ee.mtakso.client',i:675033630,w:'https://bolt.eu/'},
+ {id:'yango',n:'Yango',a:'com.yandex.yango',i:1437157286,w:'https://yango.com/'},
+ {id:'namma',n:'Namma Yatri',a:'in.juspay.nammayatri',i:1637429831,w:'https://nammayatri.in/'},
+ {id:'grab',n:'Grab',a:'com.grabtaxi.passenger',i:647268330,w:'https://www.grab.com/',m:['ride','food']},
+ {id:'zomato',n:'Zomato',m:['food','table'],a:'com.application.zomato',i:434613896,w:'https://www.zomato.com/'},
+ {id:'swiggy',n:'Swiggy',m:['food','table'],a:'in.swiggy.android',i:989540920,w:'https://www.swiggy.com/'},
+ {id:'eazydiner',n:'EazyDiner',m:['table'],a:'com.easydiner',w:'https://www.eazydiner.com/'},
+ {id:'district',n:'District',m:['table'],w:'https://www.district.in/'},
+ {id:'talabat',n:'Talabat',m:['food'],a:'com.talabat',i:451001072,w:'https://www.talabat.com/'},
+ {id:'noon',n:'Noon Food',m:['food'],w:'https://food.noon.com/'},
+ {id:'deliveroo',n:'Deliveroo',m:['food'],a:'com.deliveroo.orderapp',i:1001501844,w:'https://deliveroo.com/'},
+ {id:'keeta',n:'Keeta',m:['food'],a:'com.sankuai.sailor.afooddelivery',w:'https://play.google.com/store/apps/details?id=com.sankuai.sailor.afooddelivery'},
+ {id:'ubereats',n:'Uber Eats',m:['food'],a:'com.ubercab.eats',i:1058959277,w:'https://www.ubereats.com/'},
+ {id:'entertainer',n:'The Entertainer',m:['table'],w:'https://www.theentertainerme.com/'},
+ {id:'opentable',n:'OpenTable',m:['table'],w:'https://www.opentable.com/'}];
+const CITIES=[
+ {id:'dubai',food:['talabat','noon','deliveroo'],table:['eazydiner','careem'],near2:['keeta','careem','entertainer','zomato'],n:'Dubai',cur:'AED',c:[25.2,55.27],on:['careem','zed'],near:['uber','bolt','yango'],pl:[['Dubai Mall',25.1972,55.2796],['Mall of the Emirates',25.1181,55.2006],['Burj Al Arab',25.1412,55.1853],['DIFC Gate',25.2138,55.2823],['Dubai Marina Mall',25.0763,55.1404],['Ibn Battuta Mall',25.0443,55.1188]]},
+ {id:'mumbai',food:['zomato','swiggy'],table:['eazydiner','swiggy','district'],inr:1,n:'Mumbai',cur:'INR',c:[19.07,72.87],ab:1,on:['uber','rapido','ola'],near:[],pl:[['Mumbai Airport Terminal 2',19.0974,72.8745],['CSMT Station',18.9398,72.8355],['Gateway of India',18.922,72.8347],['Bandra Station',19.0544,72.8402],['Phoenix Palladium, Lower Parel',18.9946,72.8245],['Juhu Beach',19.0988,72.8264],['Hiranandani, Powai',19.1176,72.906]]},
+ {id:'delhi',food:['zomato','swiggy'],table:['eazydiner','swiggy','district'],inr:1,n:'Delhi',cur:'INR',c:[28.61,77.21],ab:1,on:['uber','rapido','ola'],near:['namma'],pl:[]},
+ {id:'bengaluru',food:['zomato','swiggy'],table:['eazydiner','swiggy','district'],inr:1,n:'Bengaluru',cur:'INR',c:[12.97,77.59],ab:1,on:['uber','rapido','ola'],near:['namma'],pl:[]},
+ {id:'abudhabi',food:['talabat','noon','deliveroo'],table:['careem','entertainer'],near2:['keeta','careem','zomato'],n:'Abu Dhabi',cur:'AED',c:[24.45,54.38],on:['careem','uber'],near:['yango'],pl:[]},
+ {id:'singapore',food:['grab'],table:['opentable'],n:'Singapore',cur:'SGD',c:[1.35,103.82],on:['grab'],near:[],pl:[]},
+ {id:'london',food:['deliveroo','ubereats'],table:['opentable'],n:'London',cur:'GBP',c:[51.51,-.13],on:['uber','bolt'],near:[],pl:[]}];
+let codesDate='',SEED=[
+ {city:'dubai',app:'zed',code:'ZED50',kind:'pct',val:50,cap:20,txt:'50% off your first taxi ride. Coupon sites list an AED 20 limit and in-app payment only.',isNew:true,src:'https://gozed.ae/'},
+ {city:'dubai',app:'careem',code:'KSA15',txt:'Ride discount for new customers. The amount is not stated.',isNew:true,src:'https://ae.arabiccoupon.com/en/offers/careem'},
+ {city:'dubai',app:'careem',code:'MAUAE2',txt:'Two free airport rides a year. Who qualifies is not stated.',src:'https://grabonuae.ae/careem-coupons/'},
+ {city:'dubai',app:'uber',code:'',kind:'flat',val:25,txt:'AED 25 off your first ride. The code is on the source page, last checked there on 18 November.',isNew:true,src:'https://saecoupons.net/s/uber-com-sae/'},
+ {city:'mumbai',app:'uber',code:'GRABRIDES1226',kind:'pct',val:50,types:['auto'],txt:'50% off your first 2 auto rides.',isNew:true,end:'2026-12-31',src:'https://www.grabon.in/uber-coupons/'},
+ {city:'mumbai',app:'uber',code:'MUMAIR150',txt:'₹150 off your first airport ride.',isNew:true,src:'https://hexcode.in/uber-coupons/'},
+ {city:'mumbai',app:'rapido',code:'RAPCASH',kind:'pct',val:60,types:['bike'],txt:'60% off bike rides, plus 15% Rapido cashback.',end:'2026-12-31',src:'https://cashkaro.com/stores/rapido-coupons'},
+ {city:'mumbai',app:'rapido',code:'SAVEE40',types:['bike'],txt:'Bike ride code. The amount is not stated.',src:'https://www.savee.in/shop/rapido/'},
+ {city:'mumbai',app:'rapido',code:'SAVEEAUTO40',types:['auto'],txt:'Auto ride code. The amount is not stated.',src:'https://www.savee.in/shop/rapido/'},
+ {city:'mumbai',app:'ola',code:'MUM50',kind:'flat',val:50,types:['car'],txt:'₹50 off on eight Mini, Micro or Prime rides.',isNew:true,src:'https://hexcode.in/olacabs-coupons/'},
+ {city:'mumbai',app:'ola',code:'',txt:'50% off between midnight and 6 am, up to ₹100. Last checked there in October.',src:'https://www.coupondekho.co.in/store/olacabs/'},
+ {city:'IN',m:'food',app:'zomato',code:'GET150',kind:'flat',val:150,txt:'₹150 off orders, listed for existing customers.',src:'https://www.grabon.in/zomato-coupons/'},
+ {city:'IN',m:'food',app:'swiggy',code:'PNBCC',kind:'pct',val:15,cap:500,min:399,txt:'15% off up to ₹500 on orders above ₹399 with a Punjab National Bank credit card.',src:'https://promocodeclub.com/swiggy-food-app-coupons-offers/'},
+ {city:'IN',m:'table',app:'swiggy',code:'',kind:'pct',val:10,txt:'10% off Swiggy Dineout bills with an HDFC Bank credit card. Listed by HDFC itself.',end:'2026-12-31',src:'https://offers.smartbuy.hdfc.bank.in/offer_details/swiggy-dineout/26020'},
+ {city:'IN',m:'table',app:'swiggy',code:'DINE150',kind:'pct',val:50,txt:'50% off Dineout bookings.',isNew:true,end:'2026-12-31',src:'https://www.grabon.in/swiggy-coupons/'},
+ {city:'IN',m:'table',app:'swiggy',code:'DINEOUT',kind:'flat',val:200,txt:'₹200 off restaurant bills. Another site says new customers only.',end:'2026-12-31',src:'https://zoutons.com/swiggy-coupons'},
+ {city:'IN',m:'table',app:'eazydiner',code:'',kind:'pct',val:15,cap:2000,min:10000,txt:'15% off up to ₹2,000 on bills of ₹10,000 or more, paid in the app with an American Express Corporate Card. Listed by American Express itself.',end:'2026-12-31',src:'https://www.americanexpress.com/en-in/business/savings-pass/dining/pan-india.eazydiner.html'},
+ {city:'dubai',m:'food',app:'talabat',code:'',kind:'flat',val:30,txt:'AED 30 off your first order.',isNew:true,src:'https://www.everysaving.ae/shop/talabat.com'},
+ {city:'dubai',m:'food',app:'deliveroo',code:'DCM11NEW',txt:'Up to 50% off food and grocery orders. The exact amount is not stated.',src:'https://www.collectoffers.com/uae/deliveroo'}
+].flatMap(c=>c.city==='IN'?['mumbai','delhi','bengaluru'].map(x=>({...c,city:x})):c).map(c=>({...c,found:'2026-12-25'}));
+const KIND={car:'Car',premium:'Premium',xl:'Large car',auto:'Auto',bike:'Bike'},DINE={order:'Total to pay',bill:'Percent off the bill'},MODES={ride:'Cabs',food:'Food delivery',table:'Table booking'};
+// Estimates: b start, k per km, m minimum, lo/hi demand range. Options with no trustworthy published rate have no k.
+const CAR={k:22.72,b:0,m:34,lo:.75,hi:1.5},AUTO=x=>27+18.22*Math.max(0,x-1.5),BIKE=x=>15+10.27*Math.max(0,x-1.5);
+const inr=(app,l)=>l.map(([n,t,q])=>({app,n,t,est:x=>t==='auto'?AUTO(x):t==='bike'?BIKE(x):Math.max(CAR.m,CAR.k*x)*q,lo:/auto|bike/.test(t)?1:.75,hi:1.5}));
+const meterDxb=x=>{const d=new Date(),h=d.getHours(),w=d.getDay(),peak=w>0&&w<5&&(h>=8&&h<10||h>=16&&h<20);return Math.max(13,(peak?13:h>=22||h<6?10:9)+2.45*x)};
+const taxi=(app,n)=>({app,n,t:'car',est:meterDxb,lo:1,hi:1.15}),none=(app,n,t)=>({app,n,t});
+const OPTS={mumbai:[...inr('uber',[['Uber Go','car',1],['Uber Premier','premium',1.1],['UberXL','xl',1.21],['Uber Auto','auto'],['Uber Moto','bike']]),...inr('ola',[['Ola Mini','car',1],['Ola Prime Sedan','premium',1.1],['Ola Prime SUV','xl',1.21],['Ola Auto','auto'],['Ola Bike','bike']]),...inr('rapido',[['Rapido Cab','car',1],['Rapido Auto','auto'],['Rapido Bike','bike']])],
+ dubai:[taxi('careem','Careem Hala taxi'),none('careem','Careem private car','premium'),taxi('zed','Zed taxi'),none('zed','Zed limo','premium'),taxi('bolt','Bolt taxi'),taxi('yango','Yango taxi'),none('uber','UberX','car'),none('uber','Uber Black','premium')]};
+const RATES={mumbai:'Estimates use official Mumbai rates: ₹22.72 a km for app cars, which apps may cut by 25% or raise by half with demand, and metered rates for autos and bikes. Bigger cars are scaled up from a published guide. Tolls and waiting are extra, and autos do not run in south Mumbai.',dubai:'Every taxi app in Dubai charges the same regulated meter: about AED 9 to 13 to start and 2.45 a km, minimum 13. Codes make the difference. Salik tolls are extra, and airport pickups start at AED 20 to 25. Private cars have no reliable published rate.'};
+const nice=d=>{const[y,m,x]=d.split('-');return new Date(y,m-1,x).toLocaleDateString(undefined,{day:'numeric',month:'long'})};
+const key=c=>[c.city+(c.m&&c.m!=='ride'?':'+c.m:''),c.app,(c.code||c.src||c.txt).toUpperCase()].join('|');
+// setup, places and codes sync between devices; the trip and fares stay on this one
+let S={setup:{at:0,city:'dubai',on:{},apps:[],cities:[],hideNew:false},places:{at:0,by:{}},codes:{at:0,list:[],mark:{},look:Object.fromEntries(['dubai','mumbai'].flatMap(c=>['',':food',':table'].map(m=>[c+m,'2026-12-25'])))},mode:'ride',meal:{},kind:'car',trip:{},real:{},learn:{},geo:{},ot:'all',fares:{},use:{},d:{}};
+try{const o=JSON.parse(localStorage.cabCompare||'{}');for(const k in o)S[k]=o[k]}catch{}
+const keep=()=>{try{localStorage.cabCompare=JSON.stringify(S)}catch{}};
+let db=null,uid=null,sample=null,lim={},ready={},busy={},again={};
+const SL=['setup','places','codes'];
+const doc=s=>db.doc('data/users/'+uid+'/'+s);
+async function push(s){if(!db||!ready[s])return;if(busy[s]){again[s]=1;return}busy[s]=1;
+ try{await doc(s).set(JSON.parse(JSON.stringify(S[s])));$('sync').textContent='Your apps, places and codes are saved to your Claude account.'}catch{$('sync').textContent='Saved on this device only for now.'}
+ busy[s]=0;if(again[s]){again[s]=0;push(s)}}
+const touch=s=>{S[s].at=Date.now();keep();push(s)};
+const cities=()=>[...CITIES,...S.setup.cities],city=()=>cities().find(c=>c.id===S.setup.city)||CITIES[0];
+const apps=()=>[...APPS,...S.setup.apps],ride=()=>S.mode==='ride',ck=()=>city().id+(ride()?'':':'+S.mode),fits=a=>(a.m||['ride']).includes(S.mode),kk=()=>ride()?S.kind:S.mode==='food'?'order':'bill';
+const on=()=>S.setup.on[ck()]||(ride()?city().on:city()[S.mode])||[],mine=()=>on().map(i=>apps().find(a=>a.id===i)).filter(a=>a&&fits(a));
+const meal=()=>S.meal[city().id]||(S.meal[city().id]={rest:'',items:'',bill:city().cur==='INR'?2000:200}),base=f=>S.mode==='table'?meal().bill*(1-f.v/100):f.v;
+const trip=()=>S.trip[city().id]||(S.trip[city().id]={from:null,to:null});
+const places=()=>[...(S.places.by[city().id]||[]),...city().pl.map(([n,a,b])=>({n,lat:a,lng:b}))];
+const has=p=>p&&Number.isFinite(p.lat)&&Number.isFinite(p.lng);
+const money=(n,d)=>{try{return new Intl.NumberFormat(undefined,{style:'currency',currency:city().cur,minimumFractionDigits:0,maximumFractionDigits:d??(n%1?2:0)}).format(n)}catch{return city().cur+' '+Math.round(n)}};
+function dist(a,b){const r=Math.PI/180,x=Math.sin((b.lat-a.lat)*r/2),y=Math.sin((b.lng-a.lng)*r/2);return 12742*Math.asin(Math.sqrt(x*x+Math.cos(a.lat*r)*Math.cos(b.lat*r)*y*y))}
+function coords(t){const n='(-?\\d{1,2}\\.\\d+)',m='(-?\\d{1,3}\\.\\d+)';let s=t;try{s=decodeURIComponent(t)}catch{}
+ for(const r of['!3d'+n+'!4d'+m,'[?&](?:q|query|destination|ll)=(?:loc:)?'+n+',\\s*'+m,'@'+n+','+m,'^\\s*'+n+'\\s*,\\s*'+m+'\\s*$']){const x=s.match(new RegExp(r));if(x&&Math.abs(x[1])<=90&&Math.abs(x[2])<=180){const nm=s.match(/\/place\/([^/@]+)/);return{n:nm?nm[1].replace(/\+/g,' '):'Pinned place',lat:+x[1],lng:+x[2]}}}}
+function parse(t){t=t.trim();if(!t)return null;return places().find(p=>p.n.toLowerCase()===t.toLowerCase())||coords(t)||{n:t}}
+function link(a){const f=ride()?trip().from:null,t=ride()?trip().to:meal().rest?{n:meal().rest}:null;
+ if(a.id==='uber'){let u='https://m.uber.com/ul/?action=setPickup&';u+=has(f)?`pickup[latitude]=${f.lat}&pickup[longitude]=${f.lng}&pickup[nickname]=${E(f.n)}`:'pickup=my_location';
+  if(has(t))u+=`&dropoff[latitude]=${t.lat}&dropoff[longitude]=${t.lng}&dropoff[nickname]=${E(t.n)}`;return u}
+ if(a.id==='ola'){let u='https://olawebcdn.com/assets/ola-universal-link.html?landing_page=bk';if(has(f))u+=`&lat=${f.lat}&lng=${f.lng}&address=${E(f.n)}`;if(has(t))u+=`&drop_lat=${t.lat}&drop_lng=${t.lng}&drop_address=${E(t.n)}`;return u}
+ if(a.u)return a.u.replace(/\{(to|from)_(lat|lng|name)\}/g,(m,w,k)=>{const p=w==='to'?t:f;return E(p?(k==='name'?p.n:p[k]??''):'')});
+ return OS==='a'&&a.a?'https://play.google.com/store/apps/details?id='+a.a:OS==='i'&&a.i?'https://apps.apple.com/app/id'+a.i:a.w}
+const goal=()=>ride()?trip().to?.n:meal().rest,fills=a=>ride()&&a.full&&has(trip().to)||a.u&&/\{to_/.test(a.u);
+const tkey=()=>(ride()?0:[city().id,S.mode,meal().rest,S.mode==='food'?meal().items:''].join('|').toLowerCase())||[city().id,trip().from?.n||'',trip().to?.n||''].join('|').toLowerCase();
+const fares=()=>S.fares[tkey()]||{};
+function setFare(app,k,v){const t=tkey(),o=S.fares[t]||(S.fares[t]={});o[app]=o[app]||{};if(v>0||(v===0&&k==='bill'))o[app][k]={v,at:Date.now()};else delete o[app][k];const ks=Object.keys(S.fares);if(ks.length>12)delete S.fares[ks.find(x=>x!==t)];keep()}
+function codes(){const m=new Map();for(const c of[...SEED,...S.codes.list])if(c.city===city().id&&(c.m||'ride')===S.mode)m.set(key(c),{...c,k:key(c)});
+ return[...m.values()].filter(c=>S.codes.mark[c.k]!=='gone'&&!(c.end&&c.end<today())&&!(S.setup.hideNew&&c.isNew)&&on().includes(c.app))}
+const usable=(a,k)=>codes().filter(c=>c.app===a.id&&c.val>0&&c.kind&&(!c.types?.length||c.types.includes(k))&&S.codes.mark[c.k]!=='bad');
+const cut=(v,c)=>c.min>v?v:Math.max(0,v-Math.min(c.kind==='pct'?v*c.val/100:c.val,c.cap>0?c.cap:Infinity));
+let mt;const say=t=>{$('msg').textContent=t;$('msg').hidden=false;clearTimeout(mt);mt=setTimeout(()=>$('msg').hidden=true,4500)};
+const copy=(t,ok)=>{const no=()=>say('Copying was blocked. Copy this by hand: '+t);try{navigator.clipboard.writeText(t).then(()=>say(ok),no)}catch{no()}};
+let down=false,rt;addEventListener('pointerdown',()=>down=true,true);for(const e of['pointerup','pointercancel'])addEventListener(e,()=>down=false,true);
+const soon=()=>{clearTimeout(rt);rt=setTimeout(()=>down?soon():draw(),150)};
+const mins=t=>Math.floor((Date.now()-t)/6e4);
+
+let here=null,geo='',seek={};const hosted=!window.claude;
+function placeNote(w){const p=trip()[w],n=$(w+'N');if(!p){n.textContent=w==='to'?'':here?'Using your current location.':geo==='ask'?'Getting your location.':hosted?'Location is off. Allow it in Settings, or type a start.':'Claude blocks location here. Type your start once and it is remembered.';return}
+ if(!has(p)){n.textContent=seek[w]?'Finding this place.':'Could not find this place. Try a fuller name, or paste its Google Maps link.';return}
+ const far=city().c&&dist(p,{lat:city().c[0],lng:city().c[1]})>150;
+ n.innerHTML=(far?`<b>This is over 150 km from ${esc(city().n)}.</b> `:'')+(p.guess?'Approximate. ':'')+`<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}">Check the pin</a>`}
+function locate(){if(!navigator.geolocation){geo='no';return draw()}geo='ask';navigator.geolocation.getCurrentPosition(p=>{geo='ok';here={n:'My location',lat:p.coords.latitude,lng:p.coords.longitude};
+  const c=cities().filter(c=>c.c).map(c=>({c,d:dist(here,{lat:c.c[0],lng:c.c[1]})})).sort((a,b)=>a.d-b.d)[0];if(c&&c.d<80&&c.c.id!==city().id){S.setup.city=c.c.id;touch('setup');say('You are in '+c.c.n+', so the page switched to it.')}soon()},()=>{geo='no';soon()},{enableHighAccuracy:true,timeout:10000,maximumAge:60000})}
+async function photon(q){const c=here||(city().c?{lat:city().c[0],lng:city().c[1]}:null),r=await fetch('https://photon.komoot.io/api/?limit=6&q='+E(q)+(c?`&lat=${c.lat}&lon=${c.lng}`:''));if(!r.ok)throw 0;
+ return(await r.json()).features.map(f=>{const p=f.properties,g=f.geometry.coordinates;return{n:p.name||[p.housenumber,p.street].filter(Boolean).join(' '),d:[p.street,p.district,p.city,p.country].filter(Boolean).join(', '),lat:g[1],lng:g[0]}}).filter(p=>p.n&&has(p))}
+let st;const sugs={to:[],from:[]};function suggest(w){clearTimeout(st);const q=$(w).value.trim();if(!hosted||q.length<3){$(w+'S').innerHTML='';return}
+ st=setTimeout(async()=>{try{const l=await photon(q);if($(w).value.trim()!==q||document.activeElement!==$(w))return;sugs[w]=l;$(w+'S').innerHTML=l.map((p,i)=>`<button data-sug="${w}" data-i="${i}">${esc(p.n)}<span class="note">&ensp;${esc(p.d)}</span></button>`).join('')}catch{}},300)}
+async function resolve(w){const p=trip()[w];if(!p||has(p)||seek[w]===p.n)return;const c=city(),g=c.id+'|'+p.n.toLowerCase();if(S.geo[g]){trip()[w]={...S.geo[g]};keep();return draw()}
+ if(!hosted&&!(sample&&lim.webSearch))return;seek[w]=p.n;placeNote(w);let q=null;
+ try{if(hosted)q=(await photon(p.n))[0];else{const x=await sample.json(`Find the map coordinates of this place in or near ${c.n}: "${p.n}". Search the web and use coordinates printed in a source. Reply with JSON only: {"lat":number,"lng":number}, or {"lat":null} if you cannot find it.`,{webSearch:true});if(typeof x?.lat==='number'&&typeof x?.lng==='number'&&Math.abs(x.lat)<=90&&Math.abs(x.lng)<=180)q=x}}catch(e){say(hosted?'Place search did not answer. Try again.':why(e))}
+ seek[w]='';if(q){const v={n:p.n,lat:q.lat,lng:q.lng,guess:1};S.geo[g]=v;const ks=Object.keys(S.geo);if(ks.length>60)delete S.geo[ks[0]];if(S.trip[c.id]?.[w]===p)S.trip[c.id][w]={...v}}keep();draw()}
+function drawBoard(){$('rides').hidden=!ride();$('board').hidden=ride();if(ride())return drawRides();
+ const k=kk(),fs=fares(),t=goal(),W=ride()?'fare':S.mode==='food'?'total':'discount',lab=ride()?KIND[k]+' fare, '+city().cur:S.mode==='food'?'Total to pay, '+city().cur:DINE.bill;
+ const rows=mine().map(a=>{const f=fs[a.id]?.[k],cs=usable(a,k),c=cs.find(c=>c.k===S.use[a.id+k]);return{a,f,cs,c,fin:f?(c?cut(base(f),c):base(f)):null}}).sort((x,y)=>(x.fin??1e12)-(y.fin??1e12));
+ const got=rows.filter(r=>r.f),next=rows.find(r=>!r.f);
+ $('guide').textContent=!rows.length?'Choose at least one app below.':!t?ride()?'Enter where you are going, then open each app and note its fare.':'Enter the restaurant, then open each app and note its '+W+'.':next?`${got.length} of ${rows.length} in. Next: open ${next.a.n}, ${S.mode==='food'?'fill the same cart and type the total with all fees':'read the '+W+' and type it here'}.`:got.some(r=>mins(r.f.at)>10)?'Some prices are over 10 minutes old and may have changed.':'All prices are in. The cheapest is at the top.';
+ $('board').innerHTML=rows.map((r,i)=>{const best=i===0&&r.f&&got.length>1,gap=best&&got[1].fin-r.fin;
+  return `<div class="app ${best?'best':''}"><div><b>${esc(r.a.n)}</b>${r.f?`<div class="price">${esc(money(r.fin))}${r.c?`<s>${esc(money(base(r.f)))}</s>`:''}</div>`:''}
+  <div class="note">${best?(gap>0?`<span class="tag">Cheapest by ${esc(money(gap))}</span>`:'<span class="tag">Tied for cheapest</span>')+', ':''}${r.f?(mins(r.f.at)<1?'just now':mins(r.f.at)+' min ago'):fills(r.a)?'Trip is filled in for you':t?(ride()?'Destination':'Restaurant name')+' is copied for you to paste':'No '+W+' yet'}</div></div>
+  <div><label for="f-${esc(r.a.id)}">${esc(lab)}</label><input id="f-${esc(r.a.id)}" data-fare="${esc(r.a.id)}" inputmode="decimal" value="${r.f?r.f.v:''}" autocomplete="off">
+  ${r.cs.length?`<select data-use="${esc(r.a.id)}" aria-label="Offer code for ${esc(r.a.n)}" style="margin-top:8px"><option value="">No code</option>${r.cs.map(c=>`<option value="${esc(c.k)}" ${c===r.c?'selected':''}>${esc(c.code||'Offer')}${r.f?', '+esc(money(cut(base(r.f),c))):''}</option>`).join('')}</select>`:''}</div>
+  <div class="act"><a class="btn ${best||(!got.length&&i===0)||r===next?'go':''}" target="_blank" rel="noopener" data-open="${esc(r.a.id)}" href="${esc(link(r.a))}">${r.f?(S.mode==='food'?'Order in ':'Book in '):'Open '}${esc(r.a.n)}</a></div></div>`}).join('');
+ $('meter').textContent=S.mode==='food'?'Type totals before any code you pick here, or it is counted twice. Compare the final total: packing, delivery and platform fees differ between apps, and so do menu prices.':'Percentages are taken off your expected bill. Check whether the restaurant applies it to drinks and taxes.'}
+const start=()=>trip().from||here,opts=()=>{const l=(OPTS[city().id]||[]).filter(o=>on().includes(o.app)),ids=new Set(l.map(o=>o.app));for(const a of mine())if(!ids.has(a.id))l.push(none(a.id,a.n,'car'));
+ for(const[k,v]of Object.entries(S.real[tkey()]||{}))if(!l.some(o=>o.app+'~'+o.n===k)&&on().includes(k.split('~')[0]))l.push(none(k.split('~')[0],v.n,v.t));return l.map(o=>({...o,id:o.app+'~'+o.n}))};
+function setReal(id,n,t,v){const k=tkey(),o=S.real[k]||(S.real[k]={});if(v>0){o[id]={n,t,v,at:Date.now()};const p=opts().find(o=>o.id===id),f=start(),e=trip().to;if(p?.est&&has(f)&&has(e)){const q=v/p.est(dist(f,e)*1.35);if(q>.3&&q<4)S.learn[id]=S.learn[id]?{q:S.learn[id].q*.6+q*.4,n:S.learn[id].n+1}:{q,n:1}}}else delete o[id];const ks=Object.keys(S.real);if(ks.length>12)delete S.real[ks.find(x=>x!==k)];keep()}
+function drawRides(){const c=city(),f=start(),t=trip().to,ok=has(f)&&has(t),km=ok?dist(f,t)*1.35:0,real=S.real[tkey()]||{};
+ $('cmp').hidden=!c.inr;
+ let l=opts();const ts=[...new Set(l.map(o=>o.t))];if(S.ot!=='all'&&!ts.includes(S.ot))S.ot='all';
+ $('kinds').innerHTML=['all',...Object.keys(KIND).filter(k=>ts.includes(k))].map(k=>`<button data-kind="${k}" aria-pressed="${k===S.ot}">${k==='all'?'All':KIND[k]}</button>`).join('');
+ l=l.filter(o=>S.ot==='all'||o.t===S.ot).map(o=>{const R=real[o.id],q=S.learn[o.id],e=ok&&o.est?o.est(km)*(q?q.q:1):null,p=R?R.v:e,cs=p?usable({id:o.app},o.t).map(x=>({x,v:cut(p,x)})).filter(y=>y.v<p).sort((a,b)=>a.v-b.v):[],w=cs.find(y=>S.codes.mark[y.x.k]==='ok');return{o,R,q,e,p,cd:w||cs[0],w,fin:w?w.v:p}})
+  .sort((a,b)=>(a.fin??1e12)-(b.fin??1e12)||(a.cd?.v??1e12)-(b.cd?.v??1e12));
+ $('guide').textContent=!l.length?'Choose at least one app below.':!t?'Enter where you are going to see every option.':!has(t)?'Finding your destination.':!has(f)?'Add where you are starting from to see fares.':OPTS[c.id]?`About ${Math.round(km)} km. ${Object.keys(real).length?'Fares marked “real” came from the apps.':'These are estimates, cheapest first. The app shows the exact fare when you open it.'}`:`About ${Math.round(km)} km. No published rates are loaded for ${c.n}, so open an app for its fare.`;
+ $('rides').innerHTML=l.map((r,i)=>{const a=apps().find(a=>a.id===r.o.app),b=i===0&&r.p,cd=r.cd;
+  return `<div class="opt ${b?'best':''}"><div><b>${esc(r.o.n)}</b><div class="note">${esc(KIND[r.o.t]||'')}${b?(r.p&&l[1]?.fin-r.fin<1?'':', <span class="tag">cheapest</span>'):''}</div></div>
+  <div>${r.p?`<div class="price">${r.R?'':'~'}${esc(money(r.fin,0))}${r.w?`<s>${esc(money(r.p,0))}</s>`:''}</div><div class="note">${r.R?`Real, ${mins(r.R.at)<1?'just now':mins(r.R.at)+' min ago'}`:r.q?'Adjusted by your past fares':esc(money(r.e*r.o.lo,0))+' to '+esc(money(r.e*r.o.hi,0))}</div>`:`<div class="note">${t&&OPTS[c.id]&&ok?'Usually more than a taxi. Fare is in the app.':'Fare is in the app'}</div>`}</div>
+  <div class="go2"><a class="btn ${b?'go':''}" target="_blank" rel="noopener" data-open="${esc(a.id)}" href="${esc(link(a))}">Open ${esc(a.n)}</a></div>
+  <div class="x row sp">${cd?`<span class="note">${r.w?'With ':'<b class="tag">'+esc(money(cd.v,0))+'</b> if '}${esc(cd.x.code||'an offer')}${r.w?', which worked for you':' works'}${cd.x.isNew?' (new customers)':''}</span>`:'<span></span>'}<details><summary>Set real fare</summary><input data-real="${esc(r.o.id)}" data-n="${esc(r.o.n)}" data-t="${esc(r.o.t)}" aria-label="Real fare for ${esc(r.o.n)}, ${esc(c.cur)}" inputmode="decimal" value="${r.R?r.R.v:''}"></details></div></div>`}).join('');
+ $('meter').textContent=RATES[c.id]||''}
+function drawLive(){const c=city(),m=meal(),t=S.mode==='table';$('live').hidden=ride()||!c.inr;if($('live').hidden)return;
+ $('zoLi').hidden=t;$('swU').textContent='https://mcp.swiggy.com/'+(t?'dineout':'food');
+ $('liveN').textContent=t?'Swiggy takes free table bookings this way. Zomato and EazyDiner bookings still go through their own apps.':'Swiggy orders placed this way are cash on delivery only for now. Zomato gives you a QR code to pay.';
+ $('ask').textContent=t?`Use my Swiggy Dineout connector to find ${m.rest||'a well-rated restaurant'} in ${c.n}. Show the free tables for tonight, every offer on it, and what a bill of ${money(+m.bill||0)} would come to after the best offer. Ask me before you book anything.`
+ :`Use my Zomato and Swiggy connectors to compare the same order from ${m.rest||'[restaurant]'} in ${c.n}: ${m.items||'[dishes]'}. Deliver to my saved address. In each app build the cart, list every offer that applies and use the best one, then show both final totals with all fees and the delivery times side by side. Ask me before you place any order.`}
+function drawCodes(){const cs=codes(),d=codesDate||S.codes.look[ck()];
+ if(!finding)$('codeN').textContent=(d?`Searched ${nice(d)}. `:'Not searched yet for this city. ')+'These are published codes, not tested on your account. Offers personal to you appear only inside each app.';
+ $('codes').innerHTML=mine().map(a=>{const l=cs.filter(c=>c.app===a.id);return `<h3>${esc(a.n)}</h3>`+(l.map(c=>{const bad=S.codes.mark[c.k]==='bad',ok=/^https:\/\//.test(c.src||'');
+  return `<div class="code ${bad?'off':''}"><div>${c.code?`<strong>${esc(c.code)}</strong> `:''}<p>${esc(c.txt)}</p><div class="note">${[c.isNew&&'New customers only',c.types?.length&&c.types.map(t=>KIND[t]).join(', ')+' rides',c.end&&'Ends '+esc(nice(c.end)),ok&&`<a target="_blank" rel="noopener" href="${esc(c.src)}">Source</a>`,c.own&&'Added by you'].filter(Boolean).join('&ensp;·&ensp;')}</div></div>
+  <div class="row">${c.code&&!bad?`<a class="btn go" target="_blank" rel="noopener" data-apply="${esc(c.code)}" href="${esc(a.id==='uber'?'https://m.uber.com/ul/?action=applyPromo&promo='+E(c.code):link(a))}">${a.id==='uber'?'Apply in Uber':'Copy and open'}</a>`:''}${!bad&&ride()&&c.val?`<button class="quiet" data-mark="${esc(c.k)}" data-to="${S.codes.mark[c.k]==='ok'?'':'ok'}" aria-pressed="${S.codes.mark[c.k]==='ok'}">Worked</button>`:''}<button class="quiet" data-mark="${esc(c.k)}" data-to="${bad?'':'bad'}">${bad?'Restore':'Didn’t work'}</button>${c.own?`<button class="quiet" data-mark="${esc(c.k)}" data-to="gone">Remove</button>`:''}</div></div>`}).join('')||'<p class="note">No codes listed.</p>')}).join('')}
+function draw(){
+ const c=city();document.documentElement.dataset.m=S.mode;$('modes').innerHTML=Object.keys(MODES).map(m=>`<button data-mode="${m}" aria-pressed="${m===S.mode}">${MODES[m]}</button>`).join('');
+ for(const i of['ride','rideB','kinds'])$(i).hidden=!ride();$('meal').hidden=ride();$('itemsBox').hidden=S.mode!=='food';$('billBox').hidden=S.mode!=='table';$('billCur').textContent=c.cur;for(const i of['rest','items','bill'])if(document.activeElement!==$(i))$(i).value=meal()[i];
+ $('bTitle').textContent=ride()?'Every option':S.mode==='food'?'Order totals':'Your bill';drawLive();
+ $('city').innerHTML=cities().map(x=>`<option value="${esc(x.id)}">${esc(x.n)}</option>`).join('');$('city').value=c.id;$('cityName').textContent=c.n;
+ for(const w of['from','to']){if(document.activeElement!==$(w))$(w).value=trip()[w]?.n||'';placeNote(w)}
+ $('places').innerHTML=places().map(p=>`<option value="${esc(p.n)}">`).join('');
+ const t=trip().to,sv=(S.places.by[c.id]||[]).some(p=>p.n===t?.n);$('save').disabled=!has(t);$('save').textContent=sv?'Forget destination':'Save destination';
+ const rank=a=>on().includes(a.id)?0:(ride()?(c.on||[]).concat(c.near||[]):(c[S.mode]||[]).concat(c.near2||[])).includes(a.id)?1:2;
+ $('pick').innerHTML=apps().filter(a=>fits(a)&&(!a.city||a.city===c.id||on().includes(a.id))).sort((a,b)=>rank(a)-rank(b)).map(a=>`<button data-app="${esc(a.id)}" aria-pressed="${on().includes(a.id)}">${esc(a.n)}</button>`).join('');
+ const ka=$('kApp').value;$('kApp').innerHTML=mine().map(a=>`<option value="${esc(a.id)}">${esc(a.n)}</option>`).join('');if(on().includes(ka))$('kApp').value=ka;
+ $('hideNew').checked=S.setup.hideNew;$('find').hidden=!(sample&&lim.webSearch);$('shotBox').hidden=!(sample&&lim.images);
+ drawBoard();drawCodes()}
+const why=e=>e?.code==='rate_limited'?'Claude is busy or your limit is reached. Try again later.':e?.code==='not_granted'?'This needs your permission to ask Claude.':'That did not work. Try again.';
+let finding=false;
+async function find(){if(finding||!sample||!lim.webSearch||!mine().length)return;finding=true;$('find').disabled=true;const c=city(),as=mine(),K=ck(),M=S.mode;$('codeN').textContent='Searching the web for codes in '+c.n+'. This can take a minute.';
+ let err='';try{const r=await sample.json(`Today is ${today()}. Search the web for ${ride()?'ride-hailing':S.mode==='food'?'restaurant food delivery':'restaurant dine-in and table booking'} promo codes and offers usable now by customers in ${c.n} on these apps: ${as.map(a=>a.id+' ('+a.n+')').join(', ')}. Search each app separately and prefer the company's own pages. ${ride()?'Rides only, not food delivery.':S.mode==='food'?'Food delivery only, not groceries, rides or dining out.':'Dining out only, not delivery.'} Include bank and card offers. Include only codes literally printed in a source; never invent, guess or adapt one. Leave out expired offers and offers for other cities or countries.
+Reply with a JSON array only. Each item: {"app":"id from the list","code":"exact code, or empty if none is needed","text":"one plain sentence with the terms","kind":"pct, flat or empty if unknown","value":number or null,"cap":number or null,"min":minimum spend or null,"types":[any of "car","premium","xl","auto","bike"; empty if all],"new_only":true or false,"ends":"YYYY-MM-DD or empty","source":"https URL of the page"}. Amounts are in ${c.cur}. If an offer applies only to certain trips, such as airport rides or certain hours, leave kind empty and say so in the text. Return [] if you find none.`,{webSearch:true,cache:false});
+  let n=0;const old=new Set([...SEED,...S.codes.list].map(key)),ids=as.map(a=>a.id);
+  for(const x of Array.isArray(r)?r:[]){if(!x||!ids.includes(x.app)||!x.text||!/^https:\/\//.test(x.source||''))continue;const code=String(x.code||'').trim();if(code&&!/^[\w-]{3,24}$/.test(code))continue;
+   const o={city:c.id,m:M,min:+x.min||0,app:x.app,code,txt:String(x.text).slice(0,220),kind:['pct','flat'].includes(x.kind)?x.kind:'',val:+x.value||0,cap:+x.cap||0,types:(M==='ride'&&Array.isArray(x.types)?x.types:[]).filter(t=>KIND[t]),isNew:x.new_only===true,end:/^\d{4}-\d\d-\d\d$/.test(x.ends||'')?x.ends:'',src:x.source,found:today()};
+   if(!old.has(key(o)))n++;S.codes.list=S.codes.list.filter(y=>y.own||key(y)!==key(o));if(!S.codes.list.some(y=>key(y)===key(o)))S.codes.list.push(o)}
+  S.codes.list=S.codes.list.filter(y=>y.own||!(y.end&&y.end<today())).slice(-150);S.codes.look[K]=today();touch('codes');say(n?n+' new for '+c.n:'No new codes found for '+c.n)}catch(e){err=why(e)}
+ finding=false;$('find').disabled=false;draw();if(err)$('codeN').textContent='Code search: '+err}
+const auto=()=>{const d=S.codes.look[ck()];if(sample&&lim.webSearch&&(!d||d<today()))find()};
+$('files').onchange=async e=>{const fs=[...e.target.files].slice(0,8);e.target.value='';if(!fs.length)return;const b=$('shot'),t=tkey(),as=mine();b.disabled=true;b.textContent='Reading';
+ try{const Q=ride()?0:`These are screenshots from restaurant apps. Apps: ${as.map(a=>a.id+' ('+a.n+')').join(', ')}. ${S.mode==='food'?'For each app read the final amount to pay for the order, after fees and discounts, in '+city().cur+'. Use type "order".':'For each app read the percent discount offered on the restaurant bill. Use type "bill" and give the percent as the amount.'} Reply with a JSON array only: [{"app":"id","type":"...","amount":number}]. Leave out anything you cannot read or whose app you cannot identify.`;
+  const r=await sample.json(Q||`These are screenshots of cab app fare screens. Known options, as app id ~ option: ${opts().map(o=>o.id).join('; ')}. Currency: ${city().cur}. Read every ride option and its current price; if a price is struck through, use the one that is not. For a range use the upper figure. Reply with a JSON array only: [{"app":"app id","option":"option name, copied from the known list where it is the same option","type":"car, premium, xl, auto or bike","amount":number}]. Leave out anything you cannot read or whose app you cannot identify.`,{images:fs,cache:false});
+  const W=ride();let rn=0;if(W&&tkey()===t)for(const x of Array.isArray(r)?r:[])if(as.some(a=>a.id===x?.app)&&x.option&&+x.amount>0){const n=String(x.option).split('~').pop().trim().slice(0,40);setReal(x.app+'~'+n,n,KIND[x.type]?x.type:'car',+x.amount);rn++}
+  const lo={};for(const x of Array.isArray(r)?r:[])if(as.some(a=>a.id===x?.app)&&!W&&x.type===kk()&&+x.amount>0&&(x.type!=='bill'||x.amount<=100)){const k=x.app+' '+x.type;lo[k]=x.type==='bill'?Math.max(lo[k]??0,+x.amount):Math.min(lo[k]??Infinity,+x.amount)}
+  if(tkey()!==t)say('The trip or meal changed while reading, so those prices were not added.');else{for(const k in lo){const[a,y]=k.split(' ');setFare(a,y,lo[k])}const n=W?rn:Object.keys(lo).length;say(n?`Read ${n} prices. Check them against the apps.`:'No prices could be read from those images.')}}catch(e){say(why(e))}
+ b.disabled=false;b.textContent='Read prices from screenshots';draw()};
+$('shot').onclick=()=>$('files').click();$('find').onclick=find;
+$('city').onchange=e=>{S.setup.city=e.target.value;touch('setup');draw();resolve('to');resolve('from');auto()};
+for(const w of['from','to'])$(w).onchange=()=>{trip()[w]=parse($(w).value);if(coords($(w).value))$(w).value=trip()[w].n;keep();setTimeout(()=>{$(w+'S').innerHTML='';resolve(w)},250);soon()};
+for(const w of['from','to']){$(w).addEventListener('input',()=>suggest(w));$(w).addEventListener('keydown',e=>{if(e.key==='Enter')$(w).blur()})}
+$('gps').onclick=()=>{trip().from=null;keep();locate();draw()};
+for(const i of['rest','items','bill'])$(i).onchange=()=>{const v=$(i).value.trim();meal()[i]=i==='bill'?parseFloat(v.replace(/[^\d.]/g,''))||0:v;keep();soon()};
+$('askB').onclick=()=>copy($('ask').textContent,'Copied. Paste it into a new Claude chat.');
+$('swap').onclick=()=>{const t=trip();[t.from,t.to]=[t.to,t.from||(here&&{...here})||null];keep();draw()};
+$('clear').onclick=()=>{trip().to=null;keep();draw();$('to').focus()};
+$('save').onclick=()=>{const t=trip().to,l=S.places.by[city().id]||[];S.places.by[city().id]=l.some(p=>p.n===t.n)?l.filter(p=>p.n!==t.n):[...l,t];touch('places');draw()};
+$('hideNew').onchange=e=>{S.setup.hideNew=e.target.checked;touch('setup');draw()};
+addEventListener('click',e=>{const b=e.target.closest('[data-mode],[data-kind],[data-app],[data-open],[data-apply],[data-mark],[data-sug]');if(!b)return;const d=b.dataset;
+ if(d.mode){S.mode=d.mode;keep();draw();auto()}
+ else if(d.kind){S.ot=d.kind;keep();draw()}
+ else if(d.app){const l=on();S.setup.on[ck()]=l.includes(d.app)?l.filter(x=>x!==d.app):[...l,d.app];touch('setup');draw()}
+ else if(d.open){const a=apps().find(a=>a.id===d.open),t=goal(),c=ride()?codes().find(c=>c.app===a.id&&c.code&&S.codes.mark[c.k]==='ok'):codes().find(c=>c.k===S.use[a.id+kk()]);if((ride()&&fills(a)&&c)||fares()[a.id]?.[kk()]&&c?.code)copy(c.code,c.code+' copied. Paste it under offers in '+a.n+'.');else if(t&&!fills(a))copy(t,'\u201c'+t+'\u201d copied. Paste it in '+a.n+'.')}
+ else if(d.apply)copy(d.apply,d.apply+' copied. Paste it in the app if it is not filled in.');
+ else if(d.mark){if(d.to==='gone')S.codes.list=S.codes.list.filter(c=>key(c)!==d.mark);if(d.to&&d.to!=='gone')S.codes.mark[d.mark]=d.to;else delete S.codes.mark[d.mark];touch('codes');draw()}
+ else if(d.sug){const p=sugs[d.sug][d.i];trip()[d.sug]={n:p.n,lat:p.lat,lng:p.lng};$(d.sug).value=p.n;$(d.sug+'S').innerHTML='';keep();draw()}});
+$('rides').addEventListener('change',e=>{const d=e.target.dataset;if(d.real){setReal(d.real,d.n,d.t,parseFloat(e.target.value.replace(/[^\d.]/g,'')));soon()}});
+$('board').addEventListener('change',e=>{const d=e.target.dataset;if(d.fare){let v=parseFloat(e.target.value.replace(/[^\d.]/g,''));if(S.mode==='table')v=Math.min(100,v);setFare(d.fare,kk(),v)}else if(d.use!==undefined){S.use[d.use+kk()]=e.target.value;keep()}soon()});
+document.querySelectorAll('[data-d]').forEach(i=>{i.value=S.d[i.id]||'';i.addEventListener('input',()=>{S.d[i.id]=i.value;keep()})});
+const wipe=f=>{f.querySelectorAll('[data-d]').forEach(i=>{i.value='';delete S.d[i.id]});keep()};
+$('appForm').onsubmit=e=>{e.preventDefault();let u=$('aUrl').value.trim();if(!/^https?:/i.test(u))u='https://'+u;if(!/^https:\/\/[^\s/]+\.[^\s]+$/i.test(u))return say('Use a web address that starts with https://');const id='x'+Date.now();S.setup.apps.push({id,n:$('aName').value.trim(),u,city:city().id,m:[S.mode]});S.setup.on[ck()]=[...on(),id];touch('setup');wipe(e.target);draw()};
+$('cityForm').onsubmit=e=>{e.preventDefault();const id='c'+Date.now();S.setup.cities.push({id,n:$('cName').value.trim(),cur:$('cCur').value.trim().toUpperCase(),on:['uber'],near:[],pl:[],own:1});S.setup.city=id;touch('setup');wipe(e.target);draw();scrollTo(0,0)};
+$('codeForm').onsubmit=e=>{e.preventDefault();const k=$('kKind').value,v=+$('kVal').value,cap=+$('kCap').value||0,o={city:city().id,m:S.mode,app:$('kApp').value,code:$('kCode').value.trim(),kind:k,val:v,cap,end:$('kEnd').value,txt:(k==='pct'?v+'% off':money(v)+' off')+(cap?', up to '+money(cap):'')+'.',own:1,found:today()};if(!o.app)return say('Choose an app for this city first.');S.codes.list=S.codes.list.filter(c=>key(c)!==key(o)).concat(o);delete S.codes.mark[key(o)];touch('codes');wipe(e.target);draw()};
+draw();locate();if(hosted){resolve('to');resolve('from');$('priv').hidden=false;
+ fetch('codes.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!Array.isArray(j?.codes))return;SEED=j.codes.filter(c=>c&&c.city&&c.app&&c.txt);codesDate=/^\d{4}-\d\d-\d\d$/.test(j.updated)?j.updated:'';soon()}).catch(()=>{})}
+setInterval(()=>{if(!/INPUT|SELECT/.test(document.activeElement?.tagName))drawBoard()},60000);
+(async()=>{const C=window.claude;if(!C?.use)return;
+ C.use('sample').then(async s=>{if(!s)return;sample=s;try{lim=await s.limits()||{}}catch{}soon();setTimeout(auto,2500);resolve('to');resolve('from')}).catch(()=>{});
+ try{const[d,u]=await Promise.all([C.use('db'),C.use('user')]);if(!d||!u)return;uid=await u.id();if(!uid)return;db=d;
+  for(const s of SL)doc(s).onSnapshot(n=>{if(n.metadata?.fromCache)return;const v=n.exists?JSON.parse(JSON.stringify(n.data())):null;ready[s]=1;if(v&&v.at>S[s].at){S[s]=v;keep();soon()}else if(S[s].at&&(!v||v.at<S[s].at))push(s)},()=>{})}catch{db=null}})();
+}
+</script></body></html>

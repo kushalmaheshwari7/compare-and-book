@@ -1,0 +1,15 @@
+{
+ "name": "Compare and book",
+ "short_name": "Compare",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#ffcf12",
+ "theme_color": "#ffcf12",
+ "icons": [
+  {
+   "src": "icon.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

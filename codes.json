@@ -368,6 +368,126 @@
    "txt": "Up to 50% off food and grocery orders. The exact amount is not stated.",
    "src": "https://www.collectoffers.com/uae/deliveroo",
    "found": "2026-12-25"
+  },
+  {
+   "city": "dubai",
+   "m": "food",
+   "app": "careem",
+   "code": "FAB25",
+   "kind": "pct",
+   "val": 25,
+   "cap": 50,
+   "min": 125,
+   "txt": "25% off up to AED 50 on Careem Food or Quik orders of AED 125 or more with a FAB Mastercard credit card, once a month. Listed by FAB itself.",
+   "end": "2026-12-31",
+   "src": "https://www.bankfab.com/en-ae/personal/credit-cards/offers/careem-year-round-offer",
+   "found": "2026-12-25"
+  },
+  {
+   "city": "dubai",
+   "m": "food",
+   "app": "talabat",
+   "code": "VISAAE30",
+   "kind": "pct",
+   "val": 30,
+   "cap": 10,
+   "txt": "30% off up to AED 10 with a FAB Visa credit card. Listed by FAB itself, with no end date found.",
+   "src": "https://www.bankfab.com/en-ae/personal/credit-cards/offers/talabat-discount-30-percent-off",
+   "found": "2026-12-25"
+  },
+  {
+   "city": "dubai",
+   "m": "food",
+   "app": "noon",
+   "code": "DIB25",
+   "txt": "Up to AED 25 off with a DIB Visa Covered Card. Listed by DIB itself, with no dates found.",
+   "src": "https://www.dib.ae/noonfood",
+   "found": "2026-12-25"
+  },
+  {
+   "city": "dubai",
+   "m": "table",
+   "app": "careem",
+   "code": "",
+   "kind": "flat",
+   "val": 50,
+   "min": 250,
+   "txt": "AED 50 off DineOut bills of AED 250 or more. Pay with Careem Pay and pick the FAB offer at checkout, once a month. Listed by FAB itself.",
+   "end": "2026-12-31",
+   "src": "https://www.bankfab.com/en-ae/personal/credit-cards/offers/careem-dineout-year-round",
+   "found": "2026-12-25"
+  },
+  {
+   "city": "mumbai",
+   "m": "table",
+   "app": "district",
+   "code": "",
+   "kind": "pct",
+   "val": 15,
+   "cap": 1500,
+   "min": 7500,
+   "txt": "15% off up to ₹1,500 on bills of ₹7,500 or more with an American Express Corporate Card, twice a month. Listed by American Express itself.",
+   "end": "2026-12-31",
+   "src": "https://www.americanexpress.com/en-in/business/savings-pass/dining/pan-india.district.html",
+   "found": "2026-12-25"
+  },
+  {
+   "city": "mumbai",
+   "m": "table",
+   "app": "district",
+   "code": "",
+   "txt": "Wednesdays only: 25% off up to ₹5,000 with an American Express Platinum Card. Check the American Express terms for a checkout code.",
+   "end": "2026-12-31",
+   "src": "https://www.americanexpress.com/content/dam/amex/in/benefits/Zomato_Plat_Tnc.pdf",
+   "found": "2026-12-25"
+  },
+  {
+   "city": "delhi",
+   "m": "table",
+   "app": "district",
+   "code": "",
+   "kind": "pct",
+   "val": 15,
+   "cap": 1500,
+   "min": 7500,
+   "txt": "15% off up to ₹1,500 on bills of ₹7,500 or more with an American Express Corporate Card, twice a month. Listed by American Express itself.",
+   "end": "2026-12-31",
+   "src": "https://www.americanexpress.com/en-in/business/savings-pass/dining/pan-india.district.html",
+   "found": "2026-12-25"
+  },
+  {
+   "city": "delhi",
+   "m": "table",
+   "app": "district",
+   "code": "",
+   "txt": "Wednesdays only: 25% off up to ₹5,000 with an American Express Platinum Card. Check the American Express terms for a checkout code.",
+   "end": "2026-12-31",
+   "src": "https://www.americanexpress.com/content/dam/amex/in/benefits/Zomato_Plat_Tnc.pdf",
+   "found": "2026-12-25"
+  },
+  {
+   "city": "bengaluru",
+   "m": "table",
+   "app": "district",
+   "code": "",
+   "kind": "pct",
+   "val": 15,
+   "cap": 1500,
+   "min": 7500,
+   "txt": "15% off up to ₹1,500 on bills of ₹7,500 or more with an American Express Corporate Card, twice a month. Listed by American Express itself.",
+   "end": "2026-12-31",
+   "src": "https://www.americanexpress.com/en-in/business/savings-pass/dining/pan-india.district.html",
+   "found": "2026-12-25"
+  },
+  {
+   "city": "bengaluru",
+   "m": "table",
+   "app": "district",
+   "code": "",
+   "txt": "Wednesdays only: 25% off up to ₹5,000 with an American Express Platinum Card. Check the American Express terms for a checkout code.",
+   "end": "2026-12-31",
+   "src": "https://www.americanexpress.com/content/dam/amex/in/benefits/Zomato_Plat_Tnc.pdf",
+   "found": "2026-12-25"
   }
  ]
 }

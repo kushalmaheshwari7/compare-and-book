@@ -11,3 +11,14 @@ A single-page tool that lists cab options with estimated fares and published off
 - Fares are estimates from published rates, not live quotes. Codes are published ones and are not tested.
 
 This project is not connected with any of the companies it names.
+
+## Live fares on a laptop
+
+`laptop/` is a Chrome extension with its own page. You enter a trip once; it opens Uber, Ola and Rapido (Uber only in Dubai) in your own Chrome, reads the fares those sites show you, and lists them cheapest first.
+
+1. Download this repository as a ZIP and unzip it.
+2. In Chrome, open `chrome://extensions` and turn on Developer mode.
+3. Choose Load unpacked and select the `laptop` folder.
+4. Sign in to m.uber.com, book.olacabs.com and m.rapido.bike yourself, then click the extension's icon.
+
+It never sees passwords, and never clicks, types or books on those sites. Each search opens each site once. If a site asks for a human check, it stops. The sites' own terms apply to your account.

@@ -1,0 +1,4 @@
+{"manifest_version":3,"name":"Live cab fares","version":"1.0","description":"Reads the fares your own signed-in cab websites show you and lists them cheapest first.",
+"icons":{"128":"icon.png"},"action":{"default_title":"Live cab fares"},"background":{"service_worker":"bg.js"},
+"permissions":["scripting","storage"],
+"host_permissions":["https://m.uber.com/*","https://auth.uber.com/*","https://book.olacabs.com/*","https://m.rapido.bike/*","https://photon.komoot.io/*","https://open.er-api.com/*"]}

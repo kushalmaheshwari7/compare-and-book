@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "codes": [
   {
    "city": "dubai",
@@ -413,18 +413,6 @@
   {
    "city": "dubai",
    "m": "food",
-   "app": "talabat",
-   "code": "VISAAE30",
-   "kind": "pct",
-   "val": 30,
-   "cap": 10,
-   "txt": "30% off up to AED 10 with a FAB Visa credit card. Listed by FAB itself, with no end date found.",
-   "src": "https://www.bankfab.com/en-ae/personal/credit-cards/offers/talabat-discount-30-percent-off",
-   "found": "2026-12-25"
-  },
-  {
-   "city": "dubai",
-   "m": "food",
    "app": "noon",
    "code": "DIB25",
    "txt": "Up to AED 25 off with a DIB Visa Covered Card. Listed by DIB itself, with no dates found.",
@@ -515,6 +503,66 @@
    "end": "2026-12-31",
    "src": "https://www.americanexpress.com/content/dam/amex/in/benefits/Zomato_Plat_Tnc.pdf",
    "found": "2026-12-25"
+  },
+  {
+   "city": "dubai",
+   "app": "careem",
+   "code": "MAUAEWE6",
+   "types": [
+    "car"
+   ],
+   "txt": "Six free airport rides a year, up to about AED 110 each, paid with a RAKBANK Elevate card. Not for Hala taxis. Listed by RAKBANK itself, with no end date found.",
+   "src": "https://www.rakbank.ae/en/cards/credit-cards/elevate-partner-careem",
+   "found": "2026-12-26"
+  },
+  {
+   "city": "dubai",
+   "m": "food",
+   "app": "talabat",
+   "code": "MASTERCARD",
+   "txt": "Up to 20% off food or grocery orders, twice a month, with an HSBC Premier credit card. Listed by HSBC itself.",
+   "end": "2026-12-31",
+   "src": "https://www.hsbc.ae/credit-cards/products/premier/",
+   "found": "2026-12-26"
+  },
+  {
+   "city": "mumbai",
+   "app": "uber",
+   "code": "",
+   "types": [
+    "car"
+   ],
+   "txt": "Intercity trips only: 15% off up to ₹1,000 on your first Uber Intercity trip. The news report names no code, so check the app.",
+   "isNew": true,
+   "end": "2026-12-31",
+   "src": "https://www.tripurastarnews.com/?p=134783",
+   "found": "2026-12-26"
+  },
+  {
+   "city": "delhi",
+   "app": "uber",
+   "code": "",
+   "types": [
+    "car"
+   ],
+   "txt": "Intercity trips only: 15% off up to ₹1,000 on your first Uber Intercity trip. The news report names no code, so check the app.",
+   "isNew": true,
+   "end": "2026-12-31",
+   "src": "https://www.tripurastarnews.com/?p=134783",
+   "found": "2026-12-26"
+  },
+  {
+   "city": "bengaluru",
+   "app": "uber",
+   "code": "",
+   "types": [
+    "car"
+   ],
+   "txt": "Intercity trips only: 15% off up to ₹1,000 on your first Uber Intercity trip. The news report names no code, so check the app.",
+   "isNew": true,
+   "end": "2026-12-31",
+   "src": "https://www.tripurastarnews.com/?p=134783",
+   "found": "2026-12-26"
   }
  ]
 }

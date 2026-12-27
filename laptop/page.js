@@ -5,6 +5,7 @@ const ub=p=>({latitude:p.lat,longitude:p.lng,addressLine1:p.n,addressLine2:p.a||
 const SITES={
  uber:{n:'Uber',at:['mumbai','dubai'],u:(a,b)=>`https://m.uber.com/go/product-selection?pickup=${q(JSON.stringify(ub(a)))}&drop%5B0%5D=${q(JSON.stringify(ub(b)))}`},
  ola:{n:'Ola',at:['mumbai'],u:(a,b)=>`https://book.olacabs.com/?serviceType=p2p&lat=${a.lat}&lng=${a.lng}&pickup_name=${q(a.n)}&drop_lat=${b.lat}&drop_lng=${b.lng}&drop_name=${q(b.n)}`},
+ careem:{n:'Careem',at:['dubai'],type:1,read:/\/rides\/booking/,u:()=>'https://www.careem.com/en-ae/rides/'},
  rapido:{n:'Rapido',at:['mumbai'],type:1,u:()=>'https://m.rapido.bike/'}};
 let city='mumbai',LIST={},ends={},run=0,state={},fx=0;
 chrome.storage.local.get(['city','mk']).then(o=>{if(MID[o.city])$('city').value=city=o.city;load()});
@@ -23,14 +24,14 @@ const TXT={load:'Opening the website',wait:'Waiting for fares',login:'Sign in on
 async function site(id,mine){const S=SITES[id],a=ends.from,b=ends.to,st=state[id]={s:'load',f:[]};draw();
  try{const w=await chrome.windows.create({url:S.u(a,b),focused:false,width:1000,height:800}),tab=w.tabs[0].id;st.w=w.id;let last='',end=Date.now()+(S.type?240000:50000),hit=0;
   while(Date.now()<end&&mine===run&&state[id]===st){await wait(1500);let r;try{r=(await chrome.scripting.executeScript({target:{tabId:tab},func:readPage}))[0]?.result}catch{if(!await chrome.windows.get(w.id).catch(()=>0)){st.s='gone';draw();return}continue}
-   if(!r)continue;const k=JSON.stringify(r.fares);
+   if(!r)continue;if(S.read&&!S.read.test(new URL(r.url).pathname))r.fares=[];const k=JSON.stringify(r.fares);
    if(r.human&&!r.fares.length){st.s='human';draw();return}
    if(r.fares.length&&k===last){st.f=r.fares;st.at=Date.now();st.s='done';draw();return}last=k;
-   if(r.login&&!r.fares.length){if(++hit>3&&!S.type){st.s='login';draw();return}if(S.type)st.s='login'}else{hit=0;st.s=S.type?'type':'wait'}draw()}
+   if(r.login&&!r.fares.length){if(++hit>3&&!S.type){st.s='login';draw();return}if(S.type)st.s=S.read?'type':'login'}else{hit=0;st.s=S.type?'type':'wait'}draw()}
   if(mine===run&&state[id]===st){st.s='none';draw()}}catch(e){st.s='none';draw()}}
 $('go').onclick=async()=>{if(!ends.from||!ends.to){$('msg').textContent='Choose both places from the list first.';return}$('msg').textContent='';for(const k in state)if(state[k].w)chrome.windows.remove(state[k].w).catch(()=>{});state={};const mine=++run,ids=Object.keys(SITES).filter(i=>SITES[i].at.includes(city));if(city==='dubai')rate();ids.forEach(i=>site(i,mine))};
 async function rate(){try{fx=(await(await fetch('https://open.er-api.com/v6/latest/AED')).json()).rates.INR;draw()}catch{}}
 function draw(){const ids=Object.keys(state),D=ids.flatMap(i=>state[i].f.map(f=>({...f,i}))).sort((a,b)=>(a.lo+a.hi)-(b.lo+b.hi)),fmt=(v,c)=>(c==='INR'?'₹':c+' ')+v.toLocaleString('en-IN',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2}),inr=v=>'₹'+Math.round(v*fx*(1+.035*1.18)).toLocaleString('en-IN');
- $('sites').innerHTML=ids.map(i=>{const s=state[i];return`<div class="r"><div><b>${SITES[i].n}</b><div class="note">${TXT[s.s]}</div></div><div>${s.w&&s.s!=='gone'?`<button data-show="${i}">${s.s==='done'?'Book on '+SITES[i].n:'Show window'}</button> `:''}${['login','none','human','gone','done'].includes(s.s)?`<button data-again="${i}">${s.s==='done'?'Refresh':'Try again'}</button>`:''}</div></div>`}).join('')+(ids.length&&city==='dubai'?'<p class="note">Zed and Careem are not here because I found no booking website for Zed, and Careem’s blocks automated visits.</p>':'');
+ $('sites').innerHTML=ids.map(i=>{const s=state[i];return`<div class="r"><div><b>${SITES[i].n}</b><div class="note">${TXT[s.s]}</div></div><div>${s.w&&s.s!=='gone'?`<button data-show="${i}">${s.s==='done'?'Book on '+SITES[i].n:'Show window'}</button> `:''}${['login','none','human','gone','done'].includes(s.s)?`<button data-again="${i}">${s.s==='done'?'Refresh':'Try again'}</button>`:''}</div></div>`}).join('')+(ids.length&&city==='dubai'?'<p class="note">Zed is not here because it has no booking website.</p>':'');
  $('out').innerHTML=D.length?`<h2>Cheapest first</h2>`+D.map((f,n)=>`<div class="r ${n?'':'best'}"><div><b>${esc(norm(f.name).includes(f.i)?f.name:SITES[f.i].n+' '+f.name)}</b><div class="note">${n?'':'<span class="tag">Cheapest</span>, '}read at ${new Date(state[f.i].at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}</div></div><div class="p">${esc(fmt(f.lo,f.cur))}${f.hi>f.lo?'–'+f.hi.toLocaleString('en-IN'):''}${f.cur==='AED'&&fx?`<small>${inr(f.lo)} on a card with 3.5% markup</small>`:''}</div></div>`).join(''):''}
 document.onclick=e=>{const d=e.target.dataset||{};if(d.show)chrome.windows.update(state[d.show].w,{focused:true}).catch(()=>{state[d.show].s='gone';draw()});if(d.again){const w=state[d.again].w;if(w)chrome.windows.remove(w).catch(()=>{});site(d.again,run)}};

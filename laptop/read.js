@@ -15,4 +15,4 @@ function readPage(){
  const low=txt.slice(0,6000);
  return{fares:Object.values(out),url:location.href,
   human:/captcha|verify (that )?you('| a)re (a )?human|unusual (traffic|activity)|access denied|request(ed url)? was rejected|are you a robot/i.test(low),
-  login:/auth\.uber\.com|\/login|verify-phone/i.test(location.href)||/enter (your )?(mobile|phone) number|what's your phone number|log ?in to (see|continue|book)/i.test(low)||/\bLog ?in\b/i.test(low)&&/\bSign ?up\b/i.test(low)}}
+  login:/auth\.uber\.com|\/login|verify-phone/i.test(location.href)||/enter (your )?(mobile|phone) number|what's your phone number|log ?in to (see|continue|book)/i.test(low)||/^\s*log ?in\s*$/im.test(low)||/\bLog ?in\b/i.test(low)&&/\bSign ?up\b/i.test(low)}}

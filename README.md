@@ -12,6 +12,10 @@ A single-page tool that lists cab options with estimated fares and published off
 
 This project is not connected with any of the companies it names.
 
+## Live fares on an iPhone
+
+`live-fares.user.js` runs in Safari through the free [Userscripts](https://github.com/quoid/userscripts) app. “Get live fares” on the page opens Uber, Ola and Rapido (Uber only in Dubai) one after another, reads the fares they show you, and returns to the page with them. Setup steps are on the page. It only acts while a search you started is running, and it never clicks, books or sees passwords.
+
 ## Live fares on a laptop
 
 `laptop/` is a Chrome extension with its own page. You enter a trip once; it opens Uber, Ola and Rapido (Uber only in Dubai) in your own Chrome, reads the fares those sites show you, and lists them cheapest first.

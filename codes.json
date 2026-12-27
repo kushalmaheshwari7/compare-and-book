@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "codes": [
   {
    "city": "dubai",
@@ -563,6 +563,106 @@
    "end": "2026-12-31",
    "src": "https://www.tripurastarnews.com/?p=134783",
    "found": "2026-12-26"
+  },
+  {
+   "city": "dubai",
+   "m": "food",
+   "app": "careem",
+   "code": "RAK25",
+   "kind": "pct",
+   "val": 25,
+   "cap": 30,
+   "min": 100,
+   "txt": "25% off up to AED 30 on Careem Food orders of AED 100 or more with selected RAKBANK credit cards, twice a month. Not with Apple Pay. Listed by RAKBANK itself.",
+   "end": "2026-12-31",
+   "src": "https://www.rakbank.ae/en/crro",
+   "found": "2026-12-27"
+  },
+  {
+   "city": "dubai",
+   "m": "food",
+   "app": "talabat",
+   "code": "RAK30",
+   "kind": "pct",
+   "val": 25,
+   "cap": 30,
+   "min": 100,
+   "txt": "25% off up to AED 30 on orders of AED 100 or more with selected RAKBANK credit cards, twice a month. Not with Apple Pay. Listed by RAKBANK itself.",
+   "end": "2026-12-31",
+   "src": "https://www.rakbank.ae/en/landing-page/campaigns/ecomm-landing-page",
+   "found": "2026-12-27"
+  },
+  {
+   "city": "mumbai",
+   "m": "table",
+   "app": "district",
+   "code": "RUPAYWEEKENDS",
+   "min": 3000,
+   "txt": "Saturdays and Sundays only: instant discount on bills of ₹3,000 or more with a RuPay Platinum, Select or EKAA credit card. Listed on a deals forum; check the amount in the app.",
+   "end": "2027-03-28",
+   "src": "https://www.desidime.com/deals/hdfc-15-instant-discount-up-2213227",
+   "found": "2026-12-27"
+  },
+  {
+   "city": "mumbai",
+   "m": "table",
+   "app": "eazydiner",
+   "code": "",
+   "kind": "flat",
+   "val": 250,
+   "min": 2500,
+   "txt": "₹250 off a ₹2,500 bill, once a month, paid with PayEazy in the app using a Mastercard World, World Select or World Elite card.",
+   "end": "2027-07-31",
+   "src": "https://cardinsider.com/blog/mastercard-offers-discount-eazydiner-without-prime-membership/",
+   "found": "2026-12-27"
+  },
+  {
+   "city": "delhi",
+   "m": "table",
+   "app": "district",
+   "code": "RUPAYWEEKENDS",
+   "min": 3000,
+   "txt": "Saturdays and Sundays only: instant discount on bills of ₹3,000 or more with a RuPay Platinum, Select or EKAA credit card. Listed on a deals forum; check the amount in the app.",
+   "end": "2027-03-28",
+   "src": "https://www.desidime.com/deals/hdfc-15-instant-discount-up-2213227",
+   "found": "2026-12-27"
+  },
+  {
+   "city": "delhi",
+   "m": "table",
+   "app": "eazydiner",
+   "code": "",
+   "kind": "flat",
+   "val": 250,
+   "min": 2500,
+   "txt": "₹250 off a ₹2,500 bill, once a month, paid with PayEazy in the app using a Mastercard World, World Select or World Elite card.",
+   "end": "2027-07-31",
+   "src": "https://cardinsider.com/blog/mastercard-offers-discount-eazydiner-without-prime-membership/",
+   "found": "2026-12-27"
+  },
+  {
+   "city": "bengaluru",
+   "m": "table",
+   "app": "district",
+   "code": "RUPAYWEEKENDS",
+   "min": 3000,
+   "txt": "Saturdays and Sundays only: instant discount on bills of ₹3,000 or more with a RuPay Platinum, Select or EKAA credit card. Listed on a deals forum; check the amount in the app.",
+   "end": "2027-03-28",
+   "src": "https://www.desidime.com/deals/hdfc-15-instant-discount-up-2213227",
+   "found": "2026-12-27"
+  },
+  {
+   "city": "bengaluru",
+   "m": "table",
+   "app": "eazydiner",
+   "code": "",
+   "kind": "flat",
+   "val": 250,
+   "min": 2500,
+   "txt": "₹250 off a ₹2,500 bill, once a month, paid with PayEazy in the app using a Mastercard World, World Select or World Elite card.",
+   "end": "2027-07-31",
+   "src": "https://cardinsider.com/blog/mastercard-offers-discount-eazydiner-without-prime-membership/",
+   "found": "2026-12-27"
   }
  ]
 }

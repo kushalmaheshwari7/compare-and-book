@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "codes": [
   {
    "city": "dubai",
@@ -663,6 +663,51 @@
    "end": "2027-07-31",
    "src": "https://cardinsider.com/blog/mastercard-offers-discount-eazydiner-without-prime-membership/",
    "found": "2026-12-27"
+  },
+  {
+   "city": "dubai",
+   "app": "zed",
+   "code": "",
+   "txt": "11% cashback, not an instant discount, on Zed rides booked online with a FAB credit card. Listed by FAB itself; check its page for eligible cards.",
+   "end": "2026-12-31",
+   "src": "https://www.bankfab.com/en-ae/personal/credit-cards/offers/zed-cashback-master-offer",
+   "found": "2026-12-28"
+  },
+  {
+   "city": "mumbai",
+   "m": "table",
+   "app": "eazydiner",
+   "code": "",
+   "kind": "pct",
+   "val": 30,
+   "cap": 1500,
+   "txt": "30% off up to ₹1,500 with an HSBC Premier credit card. Listed by HSBC itself, with no minimum bill or end date found; check its page for how to claim.",
+   "src": "https://hsbc.co.in/credit-cards/products/premier-mastercard",
+   "found": "2026-12-28"
+  },
+  {
+   "city": "delhi",
+   "m": "table",
+   "app": "eazydiner",
+   "code": "",
+   "kind": "pct",
+   "val": 30,
+   "cap": 1500,
+   "txt": "30% off up to ₹1,500 with an HSBC Premier credit card. Listed by HSBC itself, with no minimum bill or end date found; check its page for how to claim.",
+   "src": "https://hsbc.co.in/credit-cards/products/premier-mastercard",
+   "found": "2026-12-28"
+  },
+  {
+   "city": "bengaluru",
+   "m": "table",
+   "app": "eazydiner",
+   "code": "",
+   "kind": "pct",
+   "val": 30,
+   "cap": 1500,
+   "txt": "30% off up to ₹1,500 with an HSBC Premier credit card. Listed by HSBC itself, with no minimum bill or end date found; check its page for how to claim.",
+   "src": "https://hsbc.co.in/credit-cards/products/premier-mastercard",
+   "found": "2026-12-28"
   }
  ]
 }

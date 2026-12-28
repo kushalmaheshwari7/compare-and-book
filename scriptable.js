@@ -28,7 +28,8 @@ function readPage(){
   login:/auth\.uber\.com|\/login|verify-phone/i.test(location.href)||/enter (your )?(mobile|phone) number|what's your phone number|log ?in to (see|continue|book)/i.test(low)||/^\s*log ?in\s*$/im.test(low)||/\bLog ?in\b/i.test(low)&&/\bSign ?up\b/i.test(low)}}
 const ok=p=>p&&isFinite(p.lat)&&isFinite(p.lng)&&typeof p.n==='string';
 const BRIDGE=`if(!window.__cab){window.__cab=[];addEventListener('message',e=>{const m=e.source===window&&e.data&&e.data.cabPage;if(m)__cab.push(m)})};0`;
-let job=null,run=0,want='',kept={};
+let job=null,run=0,want='',kept={},given=null;
+try{const g=JSON.parse(args.queryParameters.trip||'null');if(g&&ok(g.to)&&typeof g.city==='string')given={t:'trip',city:g.city,to:g.to,from:ok(g.from)?g.from:null}}catch(e){} // a trip handed over by the page's own icon
 const look=async w=>{try{const r=JSON.parse(await w.evaluateJavaScript(readPage+';JSON.stringify(readPage())'));return r}catch(e){return null}};
 
 // One hidden window for one site: load it once, wait for fares, stop at a sign-in or a human check
@@ -45,7 +46,7 @@ async function visible(id){const S=SITES[id],w=new WebView(),trip=job;let open=t
 
 async function main(){const w=new WebView();await w.loadURL(HOME);let open=true,at=null;
  const tell=m=>w.evaluateJavaScript(`window.postMessage({cabScript:${JSON.stringify(m)}},location.origin);0`).catch(()=>{});
- const hello=async()=>{await w.evaluateJavaScript(BRIDGE);await tell({t:'ready',v:V});if(at)await tell(at)};
+ const hello=async()=>{await w.evaluateJavaScript(BRIDGE);await tell({t:'ready',v:V});if(given){await tell(given);given=null}if(at)await tell(at)};
  await hello();const shut=w.present(true).then(()=>{open=false});
  Location.setAccuracyToHundredMeters();Location.current().then(l=>{at={t:'here',lat:l.latitude,lng:l.longitude};return tell(at)}).catch(()=>{});
  async function start(m){const ids=(m.ids||[]).filter(i=>SITES[i]);if(!ids.length||!ok(m.from)||!ok(m.to))return;job={k:m.k,from:m.from,to:m.to};const j=job,mine=++run,need={};await tell({t:'busy',k:j.k,ids:ids.filter(i=>!SITES[i].type)});

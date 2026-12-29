@@ -426,7 +426,7 @@ $('shot').onclick=()=>$('files').click();$('find').onclick=find;
 $('city').onchange=e=>{S.setup.city=e.target.value;touch('setup');draw();resolve('to');resolve('from');auto()};
 for(const w of['from','to'])$(w).onchange=()=>{trip()[w]=parse($(w).value);if(coords($(w).value))$(w).value=trip()[w].n;keep();setTimeout(()=>{if(document.activeElement!==$(w))$(w+'S').innerHTML='';resolve(w)},250);soon()};
 for(const w of['from','to','rest']){$(w).addEventListener('input',()=>suggest(w));$(w).addEventListener('keydown',e=>{if(e.key==='Enter')$(w).blur()})}
-$('gps').onclick=()=>{trip().from=null;keep();locate();draw()};
+$('gps').onclick=()=>{trip().from=null;keep();if(!(liveOn>2&&here))locate();draw()};
 for(const i of['rest','items','bill'])$(i).onchange=()=>{const v=$(i).value.trim();meal()[i]=i==='bill'?parseFloat(v.replace(/[^\d.]/g,''))||0:v;if(i==='rest'){if(meal().at?.n!==v)delete meal().at;setTimeout(()=>{if(document.activeElement!==$('rest'))$('restS').innerHTML=''},250)}keep();soon()};
 $('askB').onclick=()=>copy($('ask').textContent,'Copied. Paste it into a new Claude chat.');
 $('swap').onclick=()=>{const t=trip();[t.from,t.to]=[t.to,t.from||(here&&{...here})||null];keep();draw()};
@@ -461,7 +461,9 @@ if(hosted)window.addEventListener('message',e=>{const m=e.source===window&&e.ori
  if(m.t==='fares'){toScript({t:'got'});if(m.k!==tkey())return m.part||say('The trip changed, so those fares were not used.');const L=[];for(const[app,x]of Object.entries(m.res||{}))for(const f of x.f||[]){if(!(f.lo>=5)||!on().includes(app))continue;const nm=String(f.name).slice(0,30),o=matchOpt(nm,app),an=apps().find(a=>a.id===app)?.n||'';L.push({app,label:norm(nm).includes(norm(an))?nm:an+' '+nm,v:(f.lo+f.hi)/2,r:f.hi>f.lo?[f.lo,f.hi]:null,was:f.was,offer:f.offer,id:o&&!L.some(y=>y.id===o.id)?o.id:'+'})}
   const n=putFares(L),miss=(m.ids||[]).filter(i=>!m.res?.[i]).map(i=>apps().find(a=>a.id===i)?.n||i);draw();if(!m.part)say(n?`${n} live fares added.${miss.length?' None from '+miss.join(' or ')+'.':''}`:'No fares were read.')}});
 if(hosted){toScript({t:'hi'});$('shot').textContent='Get real fares from screenshots';$('shotN').textContent='Open each app, take a screenshot of its fare screen, then choose them all here. They are read on this phone and never uploaded.';$('gBox').hidden=false;gDraw();gTidy()}
-draw();locate();if(hosted){resolve('to');resolve('from');$('priv').hidden=false;
+// Inside Scriptable the script sends the location, so wait for that rather than asking a second time
+const boxed=hosted&&/iPhone|iPad/.test(navigator.userAgent)&&!/Safari\//.test(navigator.userAgent)&&!navigator.standalone;
+if(boxed){geo='ask';setTimeout(()=>{if(!here)locate()},9000)}draw();if(!boxed)locate();if(hosted){resolve('to');resolve('from');$('priv').hidden=false;
  fetch('codes.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!Array.isArray(j?.codes))return;SEED=j.codes.filter(c=>c&&c.city&&c.app&&c.txt);codesDate=/^\d{4}-\d\d-\d\d$/.test(j.updated)?j.updated:'';soon()}).catch(()=>{})}
 setInterval(()=>{if(!/INPUT|SELECT/.test(document.activeElement?.tagName))drawBoard()},60000);
 (async()=>{const C=window.claude;if(!C?.use)return;

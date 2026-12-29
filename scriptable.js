@@ -1,7 +1,7 @@
-// Cab fares for Scriptable (iPhone). Version 3.
+// Cab fares for Scriptable (iPhone). Version 4.
 // Opens your cab page and reads the fares Uber, Ola, Careem and Rapido show you, in web windows on this phone.
 // You sign in on the cab websites themselves. This never sees passwords, never books, and sends fares nowhere.
-const HOME='https://kushalmaheshwari7.github.io/compare-and-book/',V=3,q=encodeURIComponent,timers=new Set();
+const HOME='https://kushalmaheshwari7.github.io/compare-and-book/',V=4,q=encodeURIComponent,timers=new Set();
 const wait=ms=>new Promise(r=>{const t=Timer.schedule(ms,false,()=>{timers.delete(t);r()});timers.add(t)});
 const ub=p=>q(JSON.stringify({latitude:p.lat,longitude:p.lng,addressLine1:p.n,addressLine2:p.a||''}));
 const SITES={
@@ -44,9 +44,18 @@ async function visible(id){const S=SITES[id],w=new WebView(),trip=job;let open=t
   if(trip)kept[id]={k:trip.k,f:r.fares};done=true;try{await w.evaluateJavaScript(`{const d=document.createElement('div');d.textContent='Fares read. Close this window to compare.';d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:#ffcf12;color:#17160f;font:600 17px system-ui;padding:16px 16px 34px;text-align:center';document.documentElement.append(d)};0`)}catch(e){}}
  await shut}
 
+// A place shared or pasted from Google Maps or Apple Maps. Short links are followed to the full link, which holds the position
+const MAPS=/^https:\/\/(maps\.app\.goo\.gl\/|goo\.gl\/maps\/|maps\.apple(\.com)?[\/?]|(www|maps)\.google\.[a-z.]{2,6}[\/?])/i;
+const linkIn=t=>(String(t||'').match(/https:\/\/[^\s"<>]+/g)||[]).find(u=>MAPS.test(u))||'';
+const placed=u=>{let s=u;for(let i=0;i<3;i++)try{s=decodeURIComponent(s)}catch(e){}return/!3d-?\d+\.\d+!4d|[?&](q|query|ll|coordinate|destination)=(loc:)?-?\d+\.\d+,|\/place\/[^?]*@-?\d+\.\d+,/.test(s)};
+async function expand(t){const u=linkIn(t);if(!u||placed(u))return u;let r=u;try{const g=new Request(u);g.timeoutInterval=12;await g.load();r=g.response.url||u}catch(e){}if(placed(r))return r;
+ const w=new WebView();w.loadURL(r).catch(()=>{});for(let i=0;i<10;i++){await wait(1000);try{const h=await w.evaluateJavaScript('location.href');if(placed(h))return h}catch(e){}}return r}
+let shared=[args.queryParameters.place,...(args.urls||[]),...(args.plainTexts||[])].map(linkIn).find(Boolean)||'';
+
 async function main(){const w=new WebView();await w.loadURL(HOME);let open=true,at=null;
  const tell=m=>w.evaluateJavaScript(`window.postMessage({cabScript:${JSON.stringify(m)}},location.origin);0`).catch(()=>{});
- const hello=async()=>{await w.evaluateJavaScript(BRIDGE);await tell({t:'ready',v:V});if(given){await tell(given);given=null}if(at)await tell(at)};
+ const follow=async(w,t)=>{await tell({t:'linking',w});await tell({t:'linked',w,url:await expand(t)})};
+ const hello=async()=>{await w.evaluateJavaScript(BRIDGE);await tell({t:'ready',v:V});if(given){await tell(given);given=null}if(shared){const s=shared;shared='';follow('to',s)}if(at)await tell(at)};
  await hello();const shut=w.present(true).then(()=>{open=false});
  Location.setAccuracyToHundredMeters();Location.current().then(l=>{at={t:'here',lat:l.latitude,lng:l.longitude};return tell(at)}).catch(()=>{});
  async function start(m){const ids=(m.ids||[]).filter(i=>SITES[i]);if(!ids.length||!ok(m.from)||!ok(m.to))return;job={k:m.k,from:m.from,to:m.to};const j=job,mine=++run,need={};await tell({t:'busy',k:j.k,ids:ids.filter(i=>!SITES[i].type)});
@@ -54,7 +63,7 @@ async function main(){const w=new WebView();await w.loadURL(HOME);let open=true,
   if(mine===run)await tell({t:'done',k:j.k,need})}
  while(open){await wait(300);let l;try{l=await w.evaluateJavaScript('window.__cab?JSON.stringify(window.__cab.splice(0)):""')}catch(e){continue}
   if(!l){try{await hello()}catch(e){}continue}
-  for(const m of JSON.parse(l)){if(m.t==='start')start(m);if(m.t==='want'&&SITES[m.id])want=m.id;if(m.t==='open'&&/^[a-z][a-z0-9.+-]*:/i.test(m.url)&&!/^(javascript|file|data|scriptable|shortcuts):/i.test(m.url))Safari.open(m.url)}}
+  for(const m of JSON.parse(l)){if(m.t==='start')start(m);if(m.t==='link'&&(m.w==='to'||m.w==='from'))follow(m.w,m.url);if(m.t==='want'&&SITES[m.id])want=m.id;if(m.t==='open'&&/^[a-z][a-z0-9.+-]*:/i.test(m.url)&&!/^(javascript|file|data|scriptable|shortcuts):/i.test(m.url))Safari.open(m.url)}}
  await shut;run++}
 
 for(;;){want='';await main();if(!want)break;await visible(want)}

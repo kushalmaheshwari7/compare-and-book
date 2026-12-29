@@ -16,6 +16,8 @@ This project is not connected with any of the companies it names.
 
 `scriptable.js` runs in the free [Scriptable](https://apps.apple.com/app/scriptable/id1405459188) app. It opens the page, and when a trip is chosen it loads Uber and Ola in hidden web windows on the phone, reads the fares shown to the signed-in user, and lists them on the page. Careem and Rapido need the trip typed on their own sites. It never sees passwords, clicks or books, and stops at human checks. `laptop/read.js` holds the reader; `scriptable.js` and `live-fares.user.js` carry the same copy.
 
+Places missing from the search can be pasted as a Google Maps or Apple Maps link. Short links are followed by the script on the phone, which passes the full link back to the page.
+
 The other way uses Safari alone. `live-fares.user.js` runs in Safari through the free [Userscripts](https://github.com/quoid/userscripts) app. “Get live fares” on the page opens Uber, Ola and Rapido (Uber and Careem in Dubai) one after another, reads the fares they show you, and returns to the page with them. Setup steps are on the page. It only acts while a search you started is running, and it never clicks, books or sees passwords.
 
 ## Live fares on a laptop

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "codes": [
   {
    "city": "dubai",
@@ -708,6 +708,104 @@
    "txt": "30% off up to ₹1,500 with an HSBC Premier credit card. Listed by HSBC itself, with no minimum bill or end date found; check its page for how to claim.",
    "src": "https://hsbc.co.in/credit-cards/products/premier-mastercard",
    "found": "2026-12-28"
+  },
+  {
+   "city": "dubai",
+   "m": "food",
+   "app": "talabat",
+   "code": "SBIC20",
+   "cap": 15,
+   "min": 60,
+   "txt": "Up to 20% off, at most AED 15, on orders of AED 60 or more with an Indian SBI Visa credit card, once a month. Not with Apple Pay. Listed by SBI Card itself.",
+   "end": "2027-03-31",
+   "src": "https://www.sbicard.com/sbi-card-en/assets/docs/html/personal/offers/international-offers/talabat.html",
+   "found": "2026-12-29"
+  },
+  {
+   "city": "dubai",
+   "app": "uber",
+   "code": "",
+   "types": [
+    "premium"
+   ],
+   "txt": "20% off Uber chauffeur rides with a FAB World Elite credit card. Listed by FAB itself, with no limit or end date found; check its page for how to claim.",
+   "src": "https://www.bankfab.com/en-ae/personal/credit-cards/fab-world-elite",
+   "found": "2026-12-29"
+  },
+  {
+   "city": "mumbai",
+   "m": "food",
+   "app": "swiggy",
+   "code": "AMEX150",
+   "cap": 150,
+   "min": 600,
+   "txt": "Saturdays only: up to ₹150 off orders of ₹600 or more with an Axis Bank American Express credit card, once a month. Listed by Axis Bank itself.",
+   "end": "2027-03-31",
+   "src": "https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-for-swiggy-offer-on-axis-bank-cards-mar-27.pdf",
+   "found": "2026-12-29"
+  },
+  {
+   "city": "mumbai",
+   "m": "table",
+   "app": "eazydiner",
+   "code": "AXIS5000",
+   "kind": "flat",
+   "val": 1000,
+   "min": 5000,
+   "txt": "₹1,000 off bills of ₹5,000 or more, once a month, with an Axis Magnus Burgundy, Reserve, Olympus or Burgundy Private card. Listed by Axis Bank itself.",
+   "end": "2027-01-31",
+   "src": "https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-for-dining-delights-program.pdf",
+   "found": "2026-12-29"
+  },
+  {
+   "city": "delhi",
+   "m": "food",
+   "app": "swiggy",
+   "code": "AMEX150",
+   "cap": 150,
+   "min": 600,
+   "txt": "Saturdays only: up to ₹150 off orders of ₹600 or more with an Axis Bank American Express credit card, once a month. Listed by Axis Bank itself.",
+   "end": "2027-03-31",
+   "src": "https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-for-swiggy-offer-on-axis-bank-cards-mar-27.pdf",
+   "found": "2026-12-29"
+  },
+  {
+   "city": "delhi",
+   "m": "table",
+   "app": "eazydiner",
+   "code": "AXIS5000",
+   "kind": "flat",
+   "val": 1000,
+   "min": 5000,
+   "txt": "₹1,000 off bills of ₹5,000 or more, once a month, with an Axis Magnus Burgundy, Reserve, Olympus or Burgundy Private card. Listed by Axis Bank itself.",
+   "end": "2027-01-31",
+   "src": "https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-for-dining-delights-program.pdf",
+   "found": "2026-12-29"
+  },
+  {
+   "city": "bengaluru",
+   "m": "food",
+   "app": "swiggy",
+   "code": "AMEX150",
+   "cap": 150,
+   "min": 600,
+   "txt": "Saturdays only: up to ₹150 off orders of ₹600 or more with an Axis Bank American Express credit card, once a month. Listed by Axis Bank itself.",
+   "end": "2027-03-31",
+   "src": "https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-for-swiggy-offer-on-axis-bank-cards-mar-27.pdf",
+   "found": "2026-12-29"
+  },
+  {
+   "city": "bengaluru",
+   "m": "table",
+   "app": "eazydiner",
+   "code": "AXIS5000",
+   "kind": "flat",
+   "val": 1000,
+   "min": 5000,
+   "txt": "₹1,000 off bills of ₹5,000 or more, once a month, with an Axis Magnus Burgundy, Reserve, Olympus or Burgundy Private card. Listed by Axis Bank itself.",
+   "end": "2027-01-31",
+   "src": "https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-for-dining-delights-program.pdf",
+   "found": "2026-12-29"
   }
  ]
 }

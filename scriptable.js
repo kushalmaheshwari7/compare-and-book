@@ -1,7 +1,7 @@
-// Cab fares for Scriptable (iPhone). Version 4.
+// Cab fares for Scriptable (iPhone). Version 5.
 // Opens your cab page and reads the fares Uber, Ola, Careem and Rapido show you, in web windows on this phone.
 // You sign in on the cab websites themselves. This never sees passwords, never books, and sends fares nowhere.
-const HOME='https://kushalmaheshwari7.github.io/compare-and-book/',V=4,q=encodeURIComponent,timers=new Set();
+const HOME='https://kushalmaheshwari7.github.io/compare-and-book/',V=5,q=encodeURIComponent,timers=new Set();
 const wait=ms=>new Promise(r=>{const t=Timer.schedule(ms,false,()=>{timers.delete(t);r()});timers.add(t)});
 const ub=p=>q(JSON.stringify({latitude:p.lat,longitude:p.lng,addressLine1:p.n,addressLine2:p.a||''}));
 const SITES={
@@ -48,7 +48,7 @@ async function visible(id){const S=SITES[id],w=new WebView(),trip=job;let open=t
 const MAPS=/^https:\/\/(maps\.app\.goo\.gl\/|goo\.gl\/maps\/|maps\.apple(\.com)?[\/?]|(www|maps)\.google\.[a-z.]{2,6}[\/?])/i;
 const linkIn=t=>(String(t||'').match(/https:\/\/[^\s"<>]+/g)||[]).find(u=>MAPS.test(u))||'';
 const placed=u=>{let s=u;for(let i=0;i<3;i++)try{s=decodeURIComponent(s)}catch(e){}return/!3d-?\d+\.\d+!4d|[?&](q|query|ll|coordinate|destination)=(loc:)?-?\d+\.\d+,|\/place\/[^?]*@-?\d+\.\d+,/.test(s)};
-async function expand(t){const u=linkIn(t);if(!u||placed(u))return u;let r=u;try{const g=new Request(u);g.timeoutInterval=12;await g.load();r=g.response.url||u}catch(e){}if(placed(r))return r;
+async function expand(t){const u=linkIn(t);if(!u||placed(u))return u;let r=u;try{const g=new Request(u);g.timeoutInterval=12;const h=await g.loadString();r=g.response.url||u;const a=/^https:\/\/maps\.apple(\.com)?\//.test(r)&&/"placeInfo":\{"center":\{"lat":(-?\d+\.\d+),"lng":(-?\d+\.\d+)\}/.exec(h);if(a&&!placed(r)){const n=(/<title>([^<]*?)( in [^<]*)? - Apple Maps/.exec(h)||[])[1]||'Pinned place';return`https://maps.apple.com/place?coordinate=${a[1]},${a[2]}&name=${q(n.replace(/&amp;/g,'&').replace(/&#x27;|&#39;/g,"'"))}`}}catch(e){}const c=/^https:\/\/(consent\.|www\.)?google\.[^?]*(sorry|\/m|\/ml)[^?]*\?(?:.*&)?continue=(.+)/.exec(r);if(c)try{r=linkIn(decodeURIComponent(c[3]))||r}catch(e){}if(placed(r))return r;
  const w=new WebView();w.loadURL(r).catch(()=>{});for(let i=0;i<10;i++){await wait(1000);try{const h=await w.evaluateJavaScript('location.href');if(placed(h))return h}catch(e){}}return r}
 let shared=[args.queryParameters.place,...(args.urls||[]),...(args.plainTexts||[])].map(linkIn).find(Boolean)||'';
 

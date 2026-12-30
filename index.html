@@ -233,9 +233,14 @@ function coords(t){const n='(-?\\d{1,2}\\.\\d+)',m='(-?\\d{1,3}\\.\\d+)',s=full(
 // The place's name inside a Google Maps or Apple Maps link
 function linkName(t){const s=full(t),d=x=>{const l=full(x.replace(/\+/g,' ')).split(',').map(v=>v.trim()).filter(Boolean);return(/[^\d\W]{3}|[^\x00-\x7f]{2}/.test(l[0]||'')?l[0]:l.slice(0,2).join(', ')).slice(0,80)},p=s.match(/\/place\/([^/@?]+)/);if(p)return d(p[1]);for(const k of['name','q','query']){const x=s.match(new RegExp('[?&]'+k+'=([^&]+)'));if(x&&!/^(loc:)?-?\d+\.\d+,/.test(x[1]))return d(x[1])}return''}
 // Google Maps on iPhone shares only a name and address, so match all of it and call the result approximate. A number alone is never searched
-async function fromText(url,n){const s=full(url),x=s.match(/\/place\/([^/@?]+)/)||s.match(/[?&](?:q|query)=([^&]+)/),l=(x?x[1]:'').replace(/\+/g,' ').split(',').map(v=>v.trim()).filter(Boolean),W=t=>t.toLowerCase().normalize('NFD').replace(/[^\p{L}\p{N} ]/gu,'').split(/\s+/).filter(Boolean),same=p=>{const a=W(p.n),b=W(n);return b.every(w=>a.includes(w))||a.length>1&&a.every(w=>b.includes(w))},c=city().c,near=p=>p&&has(p)&&(!c||dist(p,{lat:c[0],lng:c[1]})<120),named=!/^\d/.test(n);
- if(named){const k=known(n).find(p=>has(p)&&same(p));if(k)return k;try{const p=(await photon(l.slice(0,2).join(' '))).concat(await photon(n)).find(p=>near(p)&&same(p));if(p)return p}catch{}}
- for(const t of[l,l.slice(1),l.slice(2)])if(t.length>1)try{const p=await nomi(t.join(', '));if(near(p))return p}catch{}}
+async function fromText(url,n){const s=full(url),x=s.match(/\/place\/([^/@?]+)/)||s.match(/[?&](?:q|query)=([^&]+)/),l=(x?x[1]:'').replace(/\+/g,' ').split(/,| - /).map(v=>v.trim()).filter(Boolean),W=t=>t.toLowerCase().normalize('NFD').replace(/[^\p{L}\p{N} ]/gu,'').split(/\s+/).filter(v=>v&&v!=='the'),b=W(n),c=city().c,near=p=>p&&has(p)&&(!c||dist(p,{lat:c[0],lng:c[1]})<120),geo=async a=>{try{const p=await nomi(a.join(', '));return near(p)?p:null}catch{return null}};
+ const rest=l.slice(1),wide=new Set([city().n.toLowerCase(),'united arab emirates','uae','india','maharashtra','delhi','karnataka']),local=rest.filter(v=>!wide.has(v.toLowerCase()));
+ if(/^\d/.test(n))return l.length>2?await geo(l)||await geo(rest):null;
+ let same=known(n).filter(has);try{same=same.concat(await photon(l.slice(0,2).join(' ')),await photon(n))}catch{}
+ same=same.filter(p=>near(p)&&b.length&&b.every(w=>W(p.n).includes(w)));const exact=same.filter(p=>W(p.n).length===b.length);if(exact.length)same=exact;
+ let at=null;for(let k=0;k<Math.min(local.length,3)&&!at;k++)at=await geo([...local.slice(k),city().n]);
+ if(at){const p=same.map(p=>({p,d:dist(p,at)})).sort((a,b)=>a.d-b.d)[0];return p&&p.d<4?p.p:null}
+ return same.length&&same.every(p=>dist(p,same[0])<1)?same[0]:null}
 const mapLink=t=>(t.match(/https:\/\/[^\s"<>]+/g)||[]).find(u=>/^https:\/\/(maps\.app\.goo\.gl\/|goo\.gl\/maps\/|maps\.apple(\.com)?[/?]|(www|maps)\.google\.[a-z.]{2,6}[/?])/i.test(u))||'';
 async function setPlace(w,url){const c=coords(url),n=c?.n||linkName(url);$(w+'S').innerHTML='';if(!n){$(w).value=trip()[w]?.n||'';return say('Could not read that link. Search for the place by name instead.')}
  if(c){const g=cities().filter(x=>x.c).map(x=>({x,d:dist(c,{lat:x.c[0],lng:x.c[1]})})).sort((a,b)=>a.d-b.d)[0];if(g&&g.d<80&&g.x.id!==city().id){S.setup.city=g.x.id;touch('setup')}}

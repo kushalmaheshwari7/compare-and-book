@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "codes": [
   {
    "city": "dubai",
@@ -520,9 +520,8 @@
    "m": "food",
    "app": "talabat",
    "code": "MASTERCARD",
-   "txt": "Up to 20% off food or grocery orders, twice a month, with an HSBC Premier credit card. Listed by HSBC itself.",
-   "end": "2026-12-31",
-   "src": "https://www.hsbc.ae/credit-cards/products/premier/",
+   "txt": "Up to 20% off a food or grocery order once a month with a CBI Mastercard. Listed by CBI itself as ongoing. HSBC lists the same code for its Premier card, twice a month.",
+   "src": "https://www.cbiuae.com/en/personal/features-benefits/food-beverage",
    "found": "2026-12-26"
   },
   {
@@ -1064,6 +1063,49 @@
    "txt": "₹175 off orders of ₹399 or more, at selected restaurants only. An older post says only places you have not ordered from. Listed on a deals forum.",
    "src": "https://www.desidime.com/stores/swiggy",
    "found": "2026-12-30"
+  },
+  {
+   "city": "dubai",
+   "app": "careem",
+   "code": "",
+   "kind": "pct",
+   "val": 20,
+   "txt": "20% off 3 rides a month, paid with a UAB World Mastercard credit card. Listed by UAB itself, with no limit or end date found; check its page for how to claim.",
+   "src": "https://www.uab.ae/en/personal/cards/credit-cards/world-card",
+   "found": "2026-12-31"
+  },
+  {
+   "city": "mumbai",
+   "m": "food",
+   "app": "swiggy",
+   "code": "SCANRED350",
+   "min": 1499,
+   "txt": "₹350 off orders above ₹1,499, once per user, on non-discounted items at selected restaurants. Listed on a deals forum; may not work on every account.",
+   "end": "2027-01-01",
+   "src": "https://www.desidime.com/deals/swiggy-scan-red-and-unlock-2211448",
+   "found": "2026-12-31"
+  },
+  {
+   "city": "delhi",
+   "m": "food",
+   "app": "swiggy",
+   "code": "SCANRED350",
+   "min": 1499,
+   "txt": "₹350 off orders above ₹1,499, once per user, on non-discounted items at selected restaurants. Listed on a deals forum; may not work on every account.",
+   "end": "2027-01-01",
+   "src": "https://www.desidime.com/deals/swiggy-scan-red-and-unlock-2211448",
+   "found": "2026-12-31"
+  },
+  {
+   "city": "bengaluru",
+   "m": "food",
+   "app": "swiggy",
+   "code": "SCANRED350",
+   "min": 1499,
+   "txt": "₹350 off orders above ₹1,499, once per user, on non-discounted items at selected restaurants. Listed on a deals forum; may not work on every account.",
+   "end": "2027-01-01",
+   "src": "https://www.desidime.com/deals/swiggy-scan-red-and-unlock-2211448",
+   "found": "2026-12-31"
   }
  ]
 }

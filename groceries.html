@@ -1,0 +1,109 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Compare groceries</title>
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1a16);--ink:light-dark(#17160f,#f6f2e4);--soft:light-dark(#5d5a4c,#b9b3a0);--line:light-dark(#dcd8c8,#403d33);--field:light-dark(#fff,#262419);--pick:light-dark(#fff4bf,#3a3417);--red:light-dark(#c8102e,#ff7d86);--cab:#ffcf12;--cabink:#17160f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,"Segoe UI",sans-serif;overflow-x:clip}
+.w{max-width:900px;margin:auto;padding:0 16px}
+header{background:var(--cab);color:var(--cabink);padding:22px 0 24px}
+.check{height:16px;background:repeating-conic-gradient(#17160f 0 25%,#fff 0 50%) 0 0/16px 16px}
+h1{font-size:clamp(32px,6vw,44px);line-height:1.05;font-weight:800;margin:0}
+h2{font-size:25px;line-height:1.15;font-weight:800;margin:0}
+h3{font-size:18px;margin:22px 0 4px}
+section{padding:28px 0 4px}p{margin:6px 0;max-width:68ch}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sp{justify-content:space-between}
+button,.btn,select,input{font:inherit;min-height:44px;border-radius:8px;border:1.5px solid var(--ink);background:var(--field);color:var(--ink);padding:8px 14px}
+button,.btn{cursor:pointer;font-weight:600;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
+input,select{width:100%;font-size:16px}
+input[type=checkbox]{width:22px;min-height:22px;height:22px;accent-color:var(--ink);margin:0}
+.go{background:var(--cab);color:var(--cabink);border-color:var(--cabink)}
+.quiet{border-color:var(--line);font-weight:400}
+[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+:focus-visible{outline:3px solid #0a6cff;outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+header button,header input,header select{background:#fff;color:#17160f;border-color:#17160f}
+header [aria-pressed=true]{background:#17160f;color:#fff}
+label{font-weight:600;display:block}
+.trip{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.note{font-size:14px;color:var(--soft);margin:4px 0}header .note{color:#3b3310}
+a{color:inherit}.note button{min-height:44px;font-size:14px;padding:4px 10px}
+.app{display:grid;grid-template-columns:1.2fr 1fr auto;gap:10px 16px;align-items:center;padding:16px 12px;border-bottom:1px solid var(--line)}
+.app.best{background:var(--pick);border-radius:10px;border-color:transparent}
+.app b{font-size:19px}.price{font-size:30px;font-weight:800;line-height:1.1}.price s{font-size:16px;font-weight:400;color:var(--soft);margin-left:6px}
+.app .act{display:grid;gap:8px;width:168px}.tag{color:var(--red);font-weight:600}
+.code{display:grid;grid-template-columns:1fr auto;gap:6px 16px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.code strong{font-size:19px;letter-spacing:.02em;border:1.5px dashed var(--ink);border-radius:6px;padding:2px 8px;overflow-wrap:anywhere}
+.off{opacity:.55}.off strong{text-decoration:line-through}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end;margin:12px 0}
+details{border-bottom:1px solid var(--line);padding:6px 0}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+summary::before{content:"+";width:22px;font-weight:800}[open]>summary::before{content:"–"}
+#msg{position:fixed;left:16px;right:16px;bottom:16px;max-width:560px;margin:auto;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:8px;z-index:5}
+[hidden]{display:none!important}
+footer{padding:20px 0 90px}
+[data-m=food],[data-m=table]{--cab:#ff8261;--pick:light-dark(#ffe4db,#40261d)}[data-m=food] .check,[data-m=table] .check{background-image:repeating-conic-gradient(#c8102e 0 25%,#fff 0 50%)}
+.opt{display:grid;grid-template-columns:1.3fr 1fr 150px;gap:4px 16px;align-items:center;padding:14px 12px;border-bottom:1px solid var(--line)}
+.opt.best{background:var(--pick);border-radius:10px;border-color:transparent}.opt b{font-size:19px}.opt .price{font-size:26px}.rs{font-weight:700;margin-top:2px}.opt .x{grid-column:1/-1}.opt .btn{width:100%}
+.opt details{border:0;padding:0;font-size:14px}.opt summary{font-weight:400;color:var(--soft);text-decoration:underline}.opt summary::before{content:none}.opt details input{max-width:180px}
+.sug button{width:100%;justify-content:flex-start;text-align:left;font-weight:400;margin-top:4px}#to{font-size:20px;min-height:56px}#ride{grid-template-columns:1.4fr 1fr}
+main{display:flex;flex-direction:column}#live{order:-1}
+pre{white-space:pre-wrap;border:1.5px dashed var(--line);border-radius:8px;padding:12px;font:inherit;font-size:15px;margin:10px 0}ol{padding-left:22px;margin:6px 0}
+@media(max-width:620px){.app{grid-template-columns:1fr 1fr;padding:14px 10px}.app .act{grid-column:1/-1;width:auto;grid-template-columns:1fr}.trip,#ride{grid-template-columns:1fr}.opt{grid-template-columns:1.2fr 1fr;padding:14px 10px}.opt .go2{grid-column:1/-1}.code{grid-template-columns:1fr}}
+
+:root{--cab:#8fd694;--pick:light-dark(#dff5e0,#1f3a24)}.check{background-image:repeating-conic-gradient(#17160f 0 25%,#fff 0 50%)}header .note{color:#1d3a20}
+.item{padding:16px 0;border-bottom:1px solid var(--line)}.item h3{margin:0 0 6px}.line{display:grid;grid-template-columns:1.1fr 1fr auto;gap:4px 12px;align-items:center;padding:8px 10px}.line.best{background:var(--pick);border-radius:10px}.line b{font-size:20px}.line s{font-size:14px;color:var(--soft);font-weight:400;margin-left:5px}
+</style></head><body>
+<header><div class="w"><h1>Compare groceries</h1>
+ <div class="row" style="margin-top:14px"><a class="btn" style="background:#fff;color:#17160f;border-color:#17160f" href="./">Cabs and food</a></div>
+ <form id="f" style="margin-top:16px"><label for="q">What do you need?</label><div class="row" style="flex-wrap:nowrap"><input id="q" enterkeyhint="search" autocomplete="off" placeholder="Amul butter 500 g" style="font-size:20px;min-height:56px"><button id="go" class="go" style="background:#17160f;color:#fff;min-height:56px">Compare</button></div></form>
+ <p class="note">Add the brand and size for a closer match. These stores deliver in India.</p>
+</div></header><div class="check"></div>
+<main class="w">
+<section id="live"><p id="state" role="status"></p><div class="row" id="need"></div><div id="out"></div></section>
+<section><h2>Your stores</h2><div class="row" id="stores" style="margin-top:10px"></div></section>
+</main>
+<footer class="w note"><p>Item prices only. Delivery, handling and small order fees are added in each app, so check the final total before you pay. Prices depend on the address set in each store.</p></footer>
+<div id="msg" role="status" hidden></div>
+<script>
+{
+const $=i=>document.getElementById(i),E=encodeURIComponent,esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const SHOPS={blinkit:['Blinkit','https://blinkit.com/s/?q='],zepto:['Zepto','https://www.zepto.com/search?query='],instamart:['Instamart','https://www.swiggy.com/instamart/search?custom_back=true&query='],bigbasket:['BigBasket','https://www.bigbasket.com/ps/?q='],dmart:['DMart','https://www.dmart.in/search?searchTerm='],jiomart:['JioMart','https://www.jiomart.com/search?q='],flipkart:['Flipkart Minutes','https://www.flipkart.com/search?marketplace=HYPERLOCAL&q=']};
+let S={on:Object.keys(SHOPS),q:''};try{S={...S,...JSON.parse(localStorage.groc||'{}')}}catch{}const keep=()=>{try{localStorage.groc=JSON.stringify(S)}catch{}};
+let live=0,busy=false,wait4=[],got={},need={},asked='',mt;const send=m=>postMessage({cabPage:m},location.origin),say=t=>{$('msg').textContent=t;$('msg').hidden=false;clearTimeout(mt);mt=setTimeout(()=>$('msg').hidden=true,4500)};
+const rs=n=>'₹'+n.toLocaleString('en-IN',{maximumFractionDigits:2}),words=t=>t.toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9. ]/g,' ').split(/\s+/).filter(Boolean);
+const UNIT={kg:['g',1000],g:['g',1],gm:['g',1],gms:['g',1],gram:['g',1],grams:['g',1],l:['ml',1000],lt:['ml',1000],ltr:['ml',1000],litre:['ml',1000],litres:['ml',1000],liter:['ml',1000],ml:['ml',1],pc:['pc',1],pcs:['pc',1],piece:['pc',1],pieces:['pc',1],unit:['pc',1],units:['pc',1],n:['pc',1],u:['pc',1],roll:['pc',1],rolls:['pc',1],sachet:['pc',1],sachets:['pc',1]};
+// Pack size in one base unit, so 2 x 500 ml and 1 L compare equal
+function size(t){t=t.toLowerCase().replace(/,/g,'');const U='(kg|gms|gm|grams|gram|g|litres|litre|liter|ltr|lt|l|ml|pcs|pc|pieces|piece|units|unit|rolls|roll|sachets|sachet|n|u)\\b',N='(\\d+(?:\\.\\d+)?)';let x=t.match(new RegExp(N+'\\s*[x×]\\s*'+N+'\\s*'+U)),k=1;if(x)return{u:UNIT[x[3]][0],n:x[1]*x[2]*UNIT[x[3]][1]};x=t.match(new RegExp(N+'\\s*'+U+'(?:\\s*[x×]\\s*(\\d+))?'));if(!x)return null;const m=x[3]||(UNIT[x[2]][0]!=='pc'&&(t.match(/pack of (\d+)|combo of (\d+)/)||[]).slice(1).find(Boolean));if(m)k=+m;return{u:UNIT[x[2]][0],n:x[1]*UNIT[x[2]][1]*k}}
+const JUNK=/^(add|add to cart|ad|sponsored|buy|new|notify( me)?|out of stock|sold out|bestseller|best seller|trending|options?|\d+ options?|mrp|dmart|you save|save|off|inclusive of all taxes|quantity|qty)$|\b\d+\s?mins?\b|\d+\s?% ?off|^\(?[\d.,k]+\)?$|₹|\boff\b|ratings?$|only \d+ left|delivery/i;
+function item(c,shop){const T=[];for(const[x,k]of c.t){const p=T[T.length-1];if(p&&/^(mrp:?\s*)?(₹|rs\.?)$/i.test(p[0])&&/^[\d,.]+/.test(x))p[0]+=x,p[1]=p[1]||k;else T.push([x,k])}
+ const ps=[];for(const[x,k]of T){if(/off|save|cashback|above|deliver|extra|upto|up to/i.test(x))continue;for(const m of x.matchAll(/(?:₹|\brs\.?)\s?([\d,]+(?:\.\d+)?)(\s*\/)?/gi)){const v=+m[1].replace(/,/g,'');if(v>0&&!m[2])ps.push({v,k:k||/mrp/i.test(x)&&T.length>1})}}
+ const now=ps.filter(p=>!p.k).map(p=>p.v),v=now.length?Math.min(...now):ps.length?Math.min(...ps.map(p=>p.v)):0,was=Math.max(0,...ps.map(p=>p.v));if(!v)return null;
+ const names=T.map(x=>x[0]).filter(x=>/[a-z]{3}/i.test(x)&&!JUNK.test(x.trim())),n=names.filter(x=>x.replace(/[^a-z]/gi,'').length>5||names.length===1).sort((a,b)=>b.length-a.length)[0];if(!n)return null;
+ const z=T.map(x=>x[0]).filter(x=>x!==n&&x.length<28&&!/₹|off|min/i.test(x)).map(size).find(Boolean)||size(n);
+ return{shop,n,v,was:was>v?was:0,z,h:/^https:/.test(c.h)?c.h:'',gone:T.some(x=>/out of stock|sold out|notify/i.test(x[0])),w:[...new Set(words(n).filter(y=>!/^[\d.]+[a-z]*$/.test(y)&&!STOP.has(y)))]}}
+const STOP=new Set('the and of with for in pack pouch packet bottle box jar tetra carton fresh kg g gm ml l ltr litre pcs pc pieces unit units combo n u'.split(' ')),VAR=new Set('gold taaza toned double full cream skimmed lite light diet zero sugar free unsalted salted brown white whole multigrain organic premium classic original masala spicy dark hazelnut almond mango orange strawberry chocolate vanilla cow buffalo a2 extra mini large small sensitive kids'.split(' '));
+const fits=(i,q)=>{const Q=words(q).filter(y=>!/^[\d.]+[a-z]*$/.test(y)&&!STOP.has(y)&&!UNIT[y]),hit=Q.filter(y=>i.w.some(o=>o===y||o===y+'s'||o+'s'===y||y.length>4&&o.startsWith(y)));return Q.length?hit.length/Q.length:1};
+const same=(a,b)=>{if(!a.z||!b.z||a.z.u!==b.z.u||Math.abs(a.z.n-b.z.n)>a.z.n*.01)return 0;const n=a.w.filter(x=>b.w.includes(x)).length;if(a.w.some(x=>VAR.has(x)&&!b.w.includes(x))||b.w.some(x=>VAR.has(x)&&!a.w.includes(x)))return 0;const j=n/(a.w.length+b.w.length-n),c=n/Math.min(a.w.length,b.w.length);return a.w[0]===b.w[0]&&(j>=.5||c===1&&j>=.4)?j:0};
+const amt=z=>!z?'':z.u==='pc'?z.n+' pc':z.n>=1000?+(z.n/1000).toFixed(2)+(z.u==='g'?' kg':' L'):+z.n.toFixed(1)+' '+z.u,per=i=>i.z?i.z.u==='pc'?i.v/i.z.n:i.v/i.z.n*100:Infinity,perT=i=>!i.z||i.z.u==='pc'&&i.z.n===1?'':rs(+per(i).toFixed(2))+(i.z.u==='pc'?' each':' per 100 '+i.z.u);
+const nm=i=>i.n.replace(/\s*[:,(|-]*\s*\d[\d.]*\s*([x×]\s*\d+\s*)?(kg|gms?|grams?|g|ml|l|ltr|litres?|pcs?|pieces?|units?)\)?\s*$/i,'')||i.n;
+const line=(i,b,t)=>`<div class="line ${b?'best':''}"><div><strong>${esc(SHOPS[i.shop][0])}</strong>${b?'<div class="tag">Cheapest</div>':''}${t?`<div class="note">${esc(nm(i))}, ${esc(amt(i.z))}</div>`:''}</div><div><b>${rs(i.v)}</b>${i.was?`<s>${rs(i.was)}</s>`:''}<div class="note">${perT(i)}</div></div><a class="btn" target="_blank" rel="noopener" href="${esc(i.h||SHOPS[i.shop][1]+E(asked))}">Open</a></div>`;
+function draw(){$('stores').innerHTML=Object.entries(SHOPS).map(([i,x])=>`<button data-shop="${i}" aria-pressed="${S.on.includes(i)}">${x[0]}</button>`).join('');$('go').disabled=busy;
+ const L=Object.values(got).flat().filter(i=>!i.gone&&fits(i,asked)>=.6),done=Object.keys(got).length+Object.keys(need).length;
+ $('state').textContent=busy?`Reading ${wait4.length} stores. ${done} done.`:asked&&live?L.length?`${L.length} matches from ${new Set(L.map(i=>i.shop)).size} stores.`:'No matching items were read.':live?'':'';
+ $('need').innerHTML=busy?'':Object.entries(need).map(([i,w])=>`<button data-want="${i}">${w==='place'?'Set address on':w==='check'?'Check':'Look at'} ${SHOPS[i][0]}</button>`).join('');
+ if(!live){const q=$('q').value.trim();$('out').innerHTML=q&&asked?`<p>To compare prices here, open this search in your live version.</p><a class="btn go" href="scriptable:///run/Cab%20fares?shop=${E(asked)}">Compare live prices</a><h3>Or open each store</h3>`+S.on.map(i=>`<div class="line"><strong>${SHOPS[i][0]}</strong><span></span><a class="btn" target="_blank" rel="noopener" href="${esc(SHOPS[i][1]+E(asked))}">Open</a></div>`).join(''):'';return}
+ // Group the same product and size across stores
+ const G=[];for(const i of[...L].sort((a,b)=>fits(b,asked)-fits(a,asked)||b.w.length-a.w.length)){let best=null,sc=0;for(const g of G){const x=Math.min(...g.map(o=>same(o,i)));if(x>sc){sc=x;best=g}}const o=best&&best.findIndex(x=>x.shop===i.shop);if(best&&o<0)best.push(i);else if(best&&best[o].v>i.v)best[o]=i;else if(!best)G.push([i])}
+ const M=G.filter(g=>g.length>1).sort((a,b)=>b.length-a.length||fits(b[0],asked)-fits(a[0],asked)).slice(0,8),U={};for(const i of L)if(i.z)U[i.z.u]=(U[i.z.u]||0)+1;const u=Object.entries(U).sort((a,b)=>b[1]-a[1])[0]?.[0],R=L.filter(i=>i.z?.u===u).sort((a,b)=>per(a)-per(b)).slice(0,12);
+ $('out').innerHTML=(M.length?`<h2>Same item, different stores</h2>`+M.map(g=>{const s=[...g].sort((a,b)=>a.v-b.v),d=s[s.length-1].v-s[0].v;return`<div class="item"><h3>${esc(nm(s[0]))}, ${esc(amt(s[0].z))}</h3>${d>0?`<p class="note">${rs(+d.toFixed(2))} between cheapest and dearest.</p>`:'<p class="note">Same price everywhere.</p>'}${s.map(i=>line(i,d>0&&i.v===s[0].v)).join('')}</div>`}).join('')+'<p class="note">Items are matched by name and size. Check the pack before you order.</p>':'')+(R.length?`<h2 style="margin-top:22px">Cheapest by ${u==='pc'?'piece':'quantity'}</h2>`+R.map((i,k)=>line(i,!k,1)).join(''):'')}
+function find(){const q=$('q').value.trim();if(!q||!S.on.length)return say(q?'Choose at least one store.':'Type an item first.');S.q=asked=q;keep();got={};need={};if(live){busy=true;wait4=S.on;send({t:'shop',q,ids:S.on})}draw()}
+$('f').onsubmit=e=>{e.preventDefault();$('q').blur();find()};
+addEventListener('click',e=>{const a=e.target.closest('a[target=_blank]');if(a&&live){e.preventDefault();return send({t:'open',url:a.href})}const b=e.target.closest('[data-shop],[data-want]');if(!b)return;if(b.dataset.want){S.back=1;keep();send({t:'want',id:b.dataset.want})}else{const i=b.dataset.shop;S.on=S.on.includes(i)?S.on.filter(x=>x!==i):[...S.on,i];keep();draw()}},true);
+addEventListener('message',e=>{const m=e.source===window&&e.origin===location.origin&&e.data&&e.data.cabScript;if(!m)return;
+ if(m.t==='ready'){const first=!live;live=m.v||1;if(live<6){live=0;return}const h=decodeURIComponent(location.hash.slice(1));if(first&&(h||S.back)){if(h){$('q').value=h;history.replaceState(0,'',location.pathname)}S.back=0;keep();return find()}draw()}
+ if(m.q!==asked)return;if(m.t==='shop'&&SHOPS[m.id]){const l=(m.cards||[]).map(c=>{try{return item(c,m.id)}catch{return null}}).filter(Boolean);if(l.length)got[m.id]=l;else need[m.id]=m.need||'none';draw()}if(m.t==='shopped'){busy=false;draw()}});
+$('q').value=S.q;asked='';draw();
+}
+</script></body></html>

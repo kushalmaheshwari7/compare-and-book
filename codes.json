@@ -1,22 +1,6 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "codes": [
-  {
-   "city": "dubai",
-   "app": "careem",
-   "code": "HALA50",
-   "kind": "pct",
-   "val": 50,
-   "cap": 20,
-   "types": [
-    "car"
-   ],
-   "txt": "50% off your first 3 Hala taxi rides, up to AED 20 each. New Hala users only. Listed by Hala itself.",
-   "isNew": true,
-   "end": "2026-12-31",
-   "src": "https://www.halaride.com/hala50/",
-   "found": "2026-12-25"
-  },
   {
    "city": "dubai",
    "app": "careem",
@@ -71,39 +55,10 @@
   {
    "city": "mumbai",
    "app": "uber",
-   "code": "GRABRIDES1226",
-   "kind": "pct",
-   "val": 50,
-   "types": [
-    "auto"
-   ],
-   "txt": "50% off your first 2 auto rides.",
-   "isNew": true,
-   "end": "2026-12-31",
-   "src": "https://www.grabon.in/uber-coupons/",
-   "found": "2026-12-25"
-  },
-  {
-   "city": "mumbai",
-   "app": "uber",
    "code": "MUMAIR150",
    "txt": "₹150 off your first airport ride.",
    "isNew": true,
    "src": "https://hexcode.in/uber-coupons/",
-   "found": "2026-12-25"
-  },
-  {
-   "city": "mumbai",
-   "app": "rapido",
-   "code": "RAPCASH",
-   "kind": "pct",
-   "val": 60,
-   "types": [
-    "bike"
-   ],
-   "txt": "60% off bike rides, plus 15% Rapido cashback.",
-   "end": "2026-12-31",
-   "src": "https://cashkaro.com/stores/rapido-coupons",
    "found": "2026-12-25"
   },
   {
@@ -223,159 +178,6 @@
    "found": "2026-12-25"
   },
   {
-   "city": "mumbai",
-   "m": "table",
-   "app": "swiggy",
-   "code": "",
-   "kind": "pct",
-   "val": 10,
-   "txt": "10% off Swiggy Dineout bills with an HDFC Bank credit card. Listed by HDFC itself.",
-   "end": "2026-12-31",
-   "src": "https://offers.smartbuy.hdfc.bank.in/offer_details/swiggy-dineout/26020",
-   "found": "2026-12-25"
-  },
-  {
-   "city": "delhi",
-   "m": "table",
-   "app": "swiggy",
-   "code": "",
-   "kind": "pct",
-   "val": 10,
-   "txt": "10% off Swiggy Dineout bills with an HDFC Bank credit card. Listed by HDFC itself.",
-   "end": "2026-12-31",
-   "src": "https://offers.smartbuy.hdfc.bank.in/offer_details/swiggy-dineout/26020",
-   "found": "2026-12-25"
-  },
-  {
-   "city": "bengaluru",
-   "m": "table",
-   "app": "swiggy",
-   "code": "",
-   "kind": "pct",
-   "val": 10,
-   "txt": "10% off Swiggy Dineout bills with an HDFC Bank credit card. Listed by HDFC itself.",
-   "end": "2026-12-31",
-   "src": "https://offers.smartbuy.hdfc.bank.in/offer_details/swiggy-dineout/26020",
-   "found": "2026-12-25"
-  },
-  {
-   "city": "mumbai",
-   "m": "table",
-   "app": "swiggy",
-   "code": "DINE150",
-   "kind": "pct",
-   "val": 50,
-   "txt": "50% off Dineout bookings.",
-   "isNew": true,
-   "end": "2026-12-31",
-   "src": "https://www.grabon.in/swiggy-coupons/",
-   "found": "2026-12-25"
-  },
-  {
-   "city": "delhi",
-   "m": "table",
-   "app": "swiggy",
-   "code": "DINE150",
-   "kind": "pct",
-   "val": 50,
-   "txt": "50% off Dineout bookings.",
-   "isNew": true,
-   "end": "2026-12-31",
-   "src": "https://www.grabon.in/swiggy-coupons/",
-   "found": "2026-12-25"
-  },
-  {
-   "city": "bengaluru",
-   "m": "table",
-   "app": "swiggy",
-   "code": "DINE150",
-   "kind": "pct",
-   "val": 50,
-   "txt": "50% off Dineout bookings.",
-   "isNew": true,
-   "end": "2026-12-31",
-   "src": "https://www.grabon.in/swiggy-coupons/",
-   "found": "2026-12-25"
-  },
-  {
-   "city": "mumbai",
-   "m": "table",
-   "app": "swiggy",
-   "code": "DINEOUT",
-   "kind": "flat",
-   "val": 200,
-   "txt": "₹200 off restaurant bills. Another site says new customers only.",
-   "end": "2026-12-31",
-   "src": "https://zoutons.com/swiggy-coupons",
-   "found": "2026-12-25"
-  },
-  {
-   "city": "delhi",
-   "m": "table",
-   "app": "swiggy",
-   "code": "DINEOUT",
-   "kind": "flat",
-   "val": 200,
-   "txt": "₹200 off restaurant bills. Another site says new customers only.",
-   "end": "2026-12-31",
-   "src": "https://zoutons.com/swiggy-coupons",
-   "found": "2026-12-25"
-  },
-  {
-   "city": "bengaluru",
-   "m": "table",
-   "app": "swiggy",
-   "code": "DINEOUT",
-   "kind": "flat",
-   "val": 200,
-   "txt": "₹200 off restaurant bills. Another site says new customers only.",
-   "end": "2026-12-31",
-   "src": "https://zoutons.com/swiggy-coupons",
-   "found": "2026-12-25"
-  },
-  {
-   "city": "mumbai",
-   "m": "table",
-   "app": "eazydiner",
-   "code": "",
-   "kind": "pct",
-   "val": 15,
-   "cap": 2000,
-   "min": 10000,
-   "txt": "15% off up to ₹2,000 on bills of ₹10,000 or more, paid in the app with an American Express Corporate Card. Listed by American Express itself.",
-   "end": "2026-12-31",
-   "src": "https://www.americanexpress.com/en-in/business/savings-pass/dining/pan-india.eazydiner.html",
-   "found": "2026-12-25"
-  },
-  {
-   "city": "delhi",
-   "m": "table",
-   "app": "eazydiner",
-   "code": "",
-   "kind": "pct",
-   "val": 15,
-   "cap": 2000,
-   "min": 10000,
-   "txt": "15% off up to ₹2,000 on bills of ₹10,000 or more, paid in the app with an American Express Corporate Card. Listed by American Express itself.",
-   "end": "2026-12-31",
-   "src": "https://www.americanexpress.com/en-in/business/savings-pass/dining/pan-india.eazydiner.html",
-   "found": "2026-12-25"
-  },
-  {
-   "city": "bengaluru",
-   "m": "table",
-   "app": "eazydiner",
-   "code": "",
-   "kind": "pct",
-   "val": 15,
-   "cap": 2000,
-   "min": 10000,
-   "txt": "15% off up to ₹2,000 on bills of ₹10,000 or more, paid in the app with an American Express Corporate Card. Listed by American Express itself.",
-   "end": "2026-12-31",
-   "src": "https://www.americanexpress.com/en-in/business/savings-pass/dining/pan-india.eazydiner.html",
-   "found": "2026-12-25"
-  },
-  {
    "city": "dubai",
    "m": "food",
    "app": "talabat",
@@ -399,109 +201,10 @@
   {
    "city": "dubai",
    "m": "food",
-   "app": "careem",
-   "code": "FAB25",
-   "kind": "pct",
-   "val": 25,
-   "cap": 50,
-   "min": 125,
-   "txt": "25% off up to AED 50 on Careem Food or Quik orders of AED 125 or more with a FAB Mastercard credit card, once a month. Listed by FAB itself.",
-   "end": "2026-12-31",
-   "src": "https://www.bankfab.com/en-ae/personal/credit-cards/offers/careem-year-round-offer",
-   "found": "2026-12-25"
-  },
-  {
-   "city": "dubai",
-   "m": "food",
    "app": "noon",
    "code": "DIB25",
    "txt": "Up to AED 25 off with a DIB Visa Covered Card. Listed by DIB itself, with no dates found.",
    "src": "https://www.dib.ae/noonfood",
-   "found": "2026-12-25"
-  },
-  {
-   "city": "dubai",
-   "m": "table",
-   "app": "careem",
-   "code": "",
-   "kind": "flat",
-   "val": 50,
-   "min": 250,
-   "txt": "AED 50 off DineOut bills of AED 250 or more. Pay with Careem Pay and pick the FAB offer at checkout, once a month. Listed by FAB itself.",
-   "end": "2026-12-31",
-   "src": "https://www.bankfab.com/en-ae/personal/credit-cards/offers/careem-dineout-year-round",
-   "found": "2026-12-25"
-  },
-  {
-   "city": "mumbai",
-   "m": "table",
-   "app": "district",
-   "code": "",
-   "kind": "pct",
-   "val": 15,
-   "cap": 1500,
-   "min": 7500,
-   "txt": "15% off up to ₹1,500 on bills of ₹7,500 or more with an American Express Corporate Card, twice a month. Listed by American Express itself.",
-   "end": "2026-12-31",
-   "src": "https://www.americanexpress.com/en-in/business/savings-pass/dining/pan-india.district.html",
-   "found": "2026-12-25"
-  },
-  {
-   "city": "mumbai",
-   "m": "table",
-   "app": "district",
-   "code": "",
-   "txt": "Wednesdays only: 25% off up to ₹5,000 with an American Express Platinum Card. Check the American Express terms for a checkout code.",
-   "end": "2026-12-31",
-   "src": "https://www.americanexpress.com/content/dam/amex/in/benefits/Zomato_Plat_Tnc.pdf",
-   "found": "2026-12-25"
-  },
-  {
-   "city": "delhi",
-   "m": "table",
-   "app": "district",
-   "code": "",
-   "kind": "pct",
-   "val": 15,
-   "cap": 1500,
-   "min": 7500,
-   "txt": "15% off up to ₹1,500 on bills of ₹7,500 or more with an American Express Corporate Card, twice a month. Listed by American Express itself.",
-   "end": "2026-12-31",
-   "src": "https://www.americanexpress.com/en-in/business/savings-pass/dining/pan-india.district.html",
-   "found": "2026-12-25"
-  },
-  {
-   "city": "delhi",
-   "m": "table",
-   "app": "district",
-   "code": "",
-   "txt": "Wednesdays only: 25% off up to ₹5,000 with an American Express Platinum Card. Check the American Express terms for a checkout code.",
-   "end": "2026-12-31",
-   "src": "https://www.americanexpress.com/content/dam/amex/in/benefits/Zomato_Plat_Tnc.pdf",
-   "found": "2026-12-25"
-  },
-  {
-   "city": "bengaluru",
-   "m": "table",
-   "app": "district",
-   "code": "",
-   "kind": "pct",
-   "val": 15,
-   "cap": 1500,
-   "min": 7500,
-   "txt": "15% off up to ₹1,500 on bills of ₹7,500 or more with an American Express Corporate Card, twice a month. Listed by American Express itself.",
-   "end": "2026-12-31",
-   "src": "https://www.americanexpress.com/en-in/business/savings-pass/dining/pan-india.district.html",
-   "found": "2026-12-25"
-  },
-  {
-   "city": "bengaluru",
-   "m": "table",
-   "app": "district",
-   "code": "",
-   "txt": "Wednesdays only: 25% off up to ₹5,000 with an American Express Platinum Card. Check the American Express terms for a checkout code.",
-   "end": "2026-12-31",
-   "src": "https://www.americanexpress.com/content/dam/amex/in/benefits/Zomato_Plat_Tnc.pdf",
    "found": "2026-12-25"
   },
   {
@@ -526,73 +229,6 @@
   },
   {
    "city": "mumbai",
-   "app": "uber",
-   "code": "",
-   "types": [
-    "car"
-   ],
-   "txt": "Intercity trips only: 15% off up to ₹1,000 on your first Uber Intercity trip. The news report names no code, so check the app.",
-   "isNew": true,
-   "end": "2026-12-31",
-   "src": "https://www.tripurastarnews.com/?p=134783",
-   "found": "2026-12-26"
-  },
-  {
-   "city": "delhi",
-   "app": "uber",
-   "code": "",
-   "types": [
-    "car"
-   ],
-   "txt": "Intercity trips only: 15% off up to ₹1,000 on your first Uber Intercity trip. The news report names no code, so check the app.",
-   "isNew": true,
-   "end": "2026-12-31",
-   "src": "https://www.tripurastarnews.com/?p=134783",
-   "found": "2026-12-26"
-  },
-  {
-   "city": "bengaluru",
-   "app": "uber",
-   "code": "",
-   "types": [
-    "car"
-   ],
-   "txt": "Intercity trips only: 15% off up to ₹1,000 on your first Uber Intercity trip. The news report names no code, so check the app.",
-   "isNew": true,
-   "end": "2026-12-31",
-   "src": "https://www.tripurastarnews.com/?p=134783",
-   "found": "2026-12-26"
-  },
-  {
-   "city": "dubai",
-   "m": "food",
-   "app": "careem",
-   "code": "RAK25",
-   "kind": "pct",
-   "val": 25,
-   "cap": 30,
-   "min": 100,
-   "txt": "25% off up to AED 30 on Careem Food orders of AED 100 or more with selected RAKBANK credit cards, twice a month. Not with Apple Pay. Listed by RAKBANK itself.",
-   "end": "2026-12-31",
-   "src": "https://www.rakbank.ae/en/crro",
-   "found": "2026-12-27"
-  },
-  {
-   "city": "dubai",
-   "m": "food",
-   "app": "talabat",
-   "code": "RAK30",
-   "kind": "pct",
-   "val": 25,
-   "cap": 30,
-   "min": 100,
-   "txt": "25% off up to AED 30 on orders of AED 100 or more with selected RAKBANK credit cards, twice a month. Not with Apple Pay. Listed by RAKBANK itself.",
-   "end": "2026-12-31",
-   "src": "https://www.rakbank.ae/en/landing-page/campaigns/ecomm-landing-page",
-   "found": "2026-12-27"
-  },
-  {
-   "city": "mumbai",
    "m": "table",
    "app": "district",
    "code": "RUPAYWEEKENDS",
@@ -662,15 +298,6 @@
    "end": "2027-07-31",
    "src": "https://cardinsider.com/blog/mastercard-offers-discount-eazydiner-without-prime-membership/",
    "found": "2026-12-27"
-  },
-  {
-   "city": "dubai",
-   "app": "zed",
-   "code": "",
-   "txt": "11% cashback, not an instant discount, on Zed rides booked online with a FAB credit card. Listed by FAB itself; check its page for eligible cards.",
-   "end": "2026-12-31",
-   "src": "https://www.bankfab.com/en-ae/personal/credit-cards/offers/zed-cashback-master-offer",
-   "found": "2026-12-28"
   },
   {
    "city": "mumbai",
@@ -1106,6 +733,84 @@
    "end": "2027-01-01",
    "src": "https://www.desidime.com/deals/swiggy-scan-red-and-unlock-2211448",
    "found": "2026-12-31"
+  },
+  {
+   "city": "mumbai",
+   "app": "uber",
+   "code": "AFFIN127",
+   "kind": "pct",
+   "val": 50,
+   "cap": 100,
+   "txt": "50% off your first 2 rides, up to ₹100 off each. Listed on a deals forum; which cities count is not stated.",
+   "isNew": true,
+   "end": "2027-01-31",
+   "src": "https://www.desidime.com/deals/upcoming-uber-promo-code-get-2212663",
+   "found": "2027-01-01"
+  },
+  {
+   "city": "mumbai",
+   "m": "table",
+   "app": "swiggy",
+   "code": "",
+   "kind": "pct",
+   "val": 10,
+   "cap": 500,
+   "min": 3000,
+   "txt": "Extra 10% off up to ₹500 on Dineout bills of ₹3,000 or more with a Swiggy Ornge HDFC Bank credit card. Listed by HDFC itself, with no end date found.",
+   "src": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/pdfs/Combined_TnCs_Ornge_and_BLCK.pdf",
+   "found": "2027-01-01"
+  },
+  {
+   "city": "delhi",
+   "app": "uber",
+   "code": "AFFIN127",
+   "kind": "pct",
+   "val": 50,
+   "cap": 100,
+   "txt": "50% off your first 2 rides, up to ₹100 off each. Listed on a deals forum; which cities count is not stated.",
+   "isNew": true,
+   "end": "2027-01-31",
+   "src": "https://www.desidime.com/deals/upcoming-uber-promo-code-get-2212663",
+   "found": "2027-01-01"
+  },
+  {
+   "city": "delhi",
+   "m": "table",
+   "app": "swiggy",
+   "code": "",
+   "kind": "pct",
+   "val": 10,
+   "cap": 500,
+   "min": 3000,
+   "txt": "Extra 10% off up to ₹500 on Dineout bills of ₹3,000 or more with a Swiggy Ornge HDFC Bank credit card. Listed by HDFC itself, with no end date found.",
+   "src": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/pdfs/Combined_TnCs_Ornge_and_BLCK.pdf",
+   "found": "2027-01-01"
+  },
+  {
+   "city": "bengaluru",
+   "app": "uber",
+   "code": "AFFIN127",
+   "kind": "pct",
+   "val": 50,
+   "cap": 100,
+   "txt": "50% off your first 2 rides, up to ₹100 off each. Listed on a deals forum; which cities count is not stated.",
+   "isNew": true,
+   "end": "2027-01-31",
+   "src": "https://www.desidime.com/deals/upcoming-uber-promo-code-get-2212663",
+   "found": "2027-01-01"
+  },
+  {
+   "city": "bengaluru",
+   "m": "table",
+   "app": "swiggy",
+   "code": "",
+   "kind": "pct",
+   "val": 10,
+   "cap": 500,
+   "min": 3000,
+   "txt": "Extra 10% off up to ₹500 on Dineout bills of ₹3,000 or more with a Swiggy Ornge HDFC Bank credit card. Listed by HDFC itself, with no end date found.",
+   "src": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/pdfs/Combined_TnCs_Ornge_and_BLCK.pdf",
+   "found": "2027-01-01"
   }
  ]
 }

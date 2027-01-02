@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "codes": [
   {
    "city": "dubai",
@@ -703,39 +703,6 @@
   },
   {
    "city": "mumbai",
-   "m": "food",
-   "app": "swiggy",
-   "code": "SCANRED350",
-   "min": 1499,
-   "txt": "₹350 off orders above ₹1,499, once per user, on non-discounted items at selected restaurants. Listed on a deals forum; may not work on every account.",
-   "end": "2027-01-01",
-   "src": "https://www.desidime.com/deals/swiggy-scan-red-and-unlock-2211448",
-   "found": "2026-12-31"
-  },
-  {
-   "city": "delhi",
-   "m": "food",
-   "app": "swiggy",
-   "code": "SCANRED350",
-   "min": 1499,
-   "txt": "₹350 off orders above ₹1,499, once per user, on non-discounted items at selected restaurants. Listed on a deals forum; may not work on every account.",
-   "end": "2027-01-01",
-   "src": "https://www.desidime.com/deals/swiggy-scan-red-and-unlock-2211448",
-   "found": "2026-12-31"
-  },
-  {
-   "city": "bengaluru",
-   "m": "food",
-   "app": "swiggy",
-   "code": "SCANRED350",
-   "min": 1499,
-   "txt": "₹350 off orders above ₹1,499, once per user, on non-discounted items at selected restaurants. Listed on a deals forum; may not work on every account.",
-   "end": "2027-01-01",
-   "src": "https://www.desidime.com/deals/swiggy-scan-red-and-unlock-2211448",
-   "found": "2026-12-31"
-  },
-  {
-   "city": "mumbai",
    "app": "uber",
    "code": "AFFIN127",
    "kind": "pct",
@@ -811,6 +778,19 @@
    "txt": "Extra 10% off up to ₹500 on Dineout bills of ₹3,000 or more with a Swiggy Ornge HDFC Bank credit card. Listed by HDFC itself, with no end date found.",
    "src": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/pdfs/Combined_TnCs_Ornge_and_BLCK.pdf",
    "found": "2027-01-01"
+  },
+  {
+   "city": "dubai",
+   "m": "food",
+   "app": "careem",
+   "code": "AB25",
+   "kind": "pct",
+   "val": 25,
+   "cap": 30,
+   "min": 50,
+   "txt": "25% off up to AED 30 on Careem Food orders of AED 50 or more with an Ajman Bank BRight credit card, twice a month. Listed by Ajman Bank itself, with no end date found.",
+   "src": "https://www.ajmanbank.ae/site/careem-food-campaign.html",
+   "found": "2027-01-02"
   }
  ]
 }
